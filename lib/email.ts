@@ -45,8 +45,8 @@ interface EmailPayload {
 
 function renderTemplate(event: EmailEvent, data: Record<string, any>): { subject: string; html: string } {
   const base = (content: string) => `
-    <div style="font-family:'Plus Jakarta Sans',sans-serif;max-width:600px;margin:0 auto;background:#f4f8f8;padding:32px;border-radius:16px;">
-      <div style="background:#0a3a40;padding:24px;border-radius:12px;text-align:center;margin-bottom:24px;">
+    <div style="font-family:Manrope,Arial,sans-serif;max-width:600px;margin:0 auto;background:#f4f8f8;padding:32px;border-radius:16px;">
+      <div style="background:#0B4A55;padding:24px;border-radius:12px;text-align:center;margin-bottom:24px;">
         <h1 style="color:#60c8d4;margin:0;font-size:24px;letter-spacing:0.05em;">✦ ASTERIA</h1>
         <p style="color:#a0d8e0;margin:4px 0 0;font-size:12px;">Freelance Marketplace</p>
       </div>
@@ -62,7 +62,7 @@ function renderTemplate(event: EmailEvent, data: Record<string, any>): { subject
     ORDER_PLACED: {
       subject: `New Order — ${data.gigTitle ?? 'Service'} (${data.amount} TND)`,
       body: `
-        <h2 style="color:#0a3a40">You have a new order! 🎉</h2>
+        <h2 style="color:#0B4A55">You have a new order! 🎉</h2>
         <p style="color:#374151"><strong>${data.buyerName}</strong> has placed an order for your service.</p>
         <div style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;">
           <p><strong>Service:</strong> ${data.gigTitle}</p>
@@ -76,7 +76,7 @@ function renderTemplate(event: EmailEvent, data: Record<string, any>): { subject
     DELIVERABLE_SUBMITTED: {
       subject: `Deliverable Ready for Review — ${data.gigTitle ?? 'Order'}`,
       body: `
-        <h2 style="color:#0a3a40">Your freelancer has submitted work 📦</h2>
+        <h2 style="color:#0B4A55">Your freelancer has submitted work 📦</h2>
         <p style="color:#374151">Review the deliverable and approve to release payment, or request revisions.</p>
         <a href="https://asteria.com/dashboard/orders/${data.orderId}" style="background:#11606e;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;display:inline-block;">Review Deliverable →</a>
       `,
@@ -85,7 +85,7 @@ function renderTemplate(event: EmailEvent, data: Record<string, any>): { subject
     ORDER_COMPLETED: {
       subject: `Payment Released — ${data.netPayout ?? data.amount * 0.88} TND Credited to Your Wallet`,
       body: `
-        <h2 style="color:#0a3a40">Payment received! 💰</h2>
+        <h2 style="color:#0B4A55">Payment received! 💰</h2>
         <p style="color:#374151"><strong>${data.netPayout ?? (data.amount * 0.88).toFixed(2)} TND</strong> has been credited to your Asteria wallet.</p>
         <a href="https://asteria.com/dashboard" style="background:#11606e;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;display:inline-block;">View Wallet →</a>
       `,
@@ -124,7 +124,7 @@ function renderTemplate(event: EmailEvent, data: Record<string, any>): { subject
     MILESTONE_FUNDED: {
       subject: `Milestone Funded — Start Working on "${data.milestoneTitle}"`,
       body: `
-        <h2 style="color:#0a3a40">Milestone funded! 🚀</h2>
+        <h2 style="color:#0B4A55">Milestone funded! 🚀</h2>
         <p style="color:#374151"><strong>${data.milestoneTitle}</strong> (${data.milestoneAmount} TND) has been funded and is in escrow. Begin work and submit when ready.</p>
         <a href="https://asteria.com/dashboard/orders/${data.orderId}" style="background:#11606e;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;display:inline-block;">View Milestone →</a>
       `,
@@ -133,7 +133,7 @@ function renderTemplate(event: EmailEvent, data: Record<string, any>): { subject
     MILESTONE_RELEASED: {
       subject: `Milestone Payment — ${data.netPayout} TND Credited to Wallet`,
       body: `
-        <h2 style="color:#0a3a40">Milestone payment released! 💸</h2>
+        <h2 style="color:#0B4A55">Milestone payment released! 💸</h2>
         <p style="color:#374151"><strong>${data.netPayout} TND</strong> (88% net) has been credited for milestone: <em>${data.milestoneTitle}</em>.</p>
         <a href="https://asteria.com/dashboard" style="background:#11606e;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;display:inline-block;">View Wallet →</a>
       `,
@@ -180,8 +180,8 @@ export async function sendPasswordResetEmail(to: string, name: string, resetLink
       to,
       subject: 'Reset your Asteria password',
       html: `
-        <div style="font-family:'Plus Jakarta Sans',sans-serif;max-width:600px;margin:0 auto;background:#f4f8f8;padding:32px;border-radius:16px;">
-          <h2 style="color:#0a3a40">Password Reset Request</h2>
+        <div style="font-family:Manrope,Arial,sans-serif;max-width:600px;margin:0 auto;background:#f4f8f8;padding:32px;border-radius:16px;">
+          <h2 style="color:#0B4A55">Password Reset Request</h2>
           <p style="color:#374151">Hi ${name}, click below to set a new password for your Asteria account:</p>
           <a href="${resetLink}" style="background:#11606e;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;display:inline-block;margin:16px 0;">Reset Password →</a>
           <p style="color:#6b7280;font-size:12px;">If you did not request this, please ignore this email.</p>
@@ -205,8 +205,8 @@ export async function sendVerificationEmail(to: string, name: string, verifyLink
       to,
       subject: 'Welcome to Asteria — Verify your email',
       html: `
-        <div style="font-family:'Plus Jakarta Sans',sans-serif;max-width:600px;margin:0 auto;background:#f4f8f8;padding:32px;border-radius:16px;">
-          <h2 style="color:#0a3a40">Welcome to Asteria, ${name}!</h2>
+        <div style="font-family:Manrope,Arial,sans-serif;max-width:600px;margin:0 auto;background:#f4f8f8;padding:32px;border-radius:16px;">
+          <h2 style="color:#0B4A55">Welcome to Asteria, ${name}!</h2>
           <p style="color:#374151">Please confirm your email address to activate all platform features:</p>
           <a href="${verifyLink}" style="background:#11606e;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;display:inline-block;margin:16px 0;">Verify Email →</a>
         </div>

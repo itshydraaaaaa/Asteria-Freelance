@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
-import { Exo_2, Plus_Jakarta_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
@@ -9,18 +9,24 @@ import { CustomCursor } from '@/components/cursor/CustomCursor'
 import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar'
 import { CookieConsentBanner } from '@/components/common/CookieConsentBanner'
 
-// Only load the two fonts actually used: Exo 2 (headings) + Plus Jakarta Sans (body)
-// Inter and JetBrains Mono were generating extra render-blocking CSS chunks
-const exo2 = Exo_2({
-  subsets: ['latin'],
-  weight: ['300', '400', '600', '700'],
-  variable: '--font-exo2',
+// Asteria identity v3.0 — self-hosted, no Google Fonts round-trip.
+// Display: Instrument Serif · Product UI: Manrope (v2.1 product tokens) · Slates: JetBrains Mono
+const instrumentSerif = localFont({
+  src: './fonts/instrument-serif-400.woff2',
+  weight: '400',
+  variable: '--font-instrument',
   display: 'swap',
 })
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-jakarta',
+const manrope = localFont({
+  src: './fonts/manrope-variable.woff2',
+  weight: '200 800',
+  variable: '--font-manrope',
+  display: 'swap',
+})
+const mono = localFont({
+  src: './fonts/mono.woff2',
+  weight: '500',
+  variable: '--font-jbmono',
   display: 'swap',
 })
 
@@ -64,7 +70,7 @@ export const metadata: Metadata = {
     siteName: 'Asteria Freelance',
     images: [
       {
-        url: '/logo.png',
+        url: '/og.png',
         width: 1200,
         height: 630,
         alt: 'Asteria Freelance Marketplace',
@@ -77,13 +83,13 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Asteria Freelance — Digital Marketplace & Escrow',
     description: 'Empowering Tunisian and global talent with secure escrow payments and verified gigs.',
-    images: ['/logo.png'],
+    images: ['/og.png'],
     creator: '@AsteriaClub',
   },
   icons: {
     icon: '/icon.png',
     shortcut: '/icon.png',
-    apple: '/logo.png',
+    apple: '/apple-icon.png',
   },
   verification: {
     google: [
@@ -95,7 +101,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${exo2.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${instrumentSerif.variable} ${manrope.variable} ${mono.variable}`}>
       <head>
         {/* dns-prefetch only — preconnect was flagged as unused by Lighthouse on the homepage */}
         <link rel="dns-prefetch" href="https://tvuktwtartbqmggndinu.supabase.co" />

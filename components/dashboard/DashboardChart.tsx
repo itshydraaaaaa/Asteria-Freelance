@@ -47,7 +47,7 @@ export function DashboardChart({ data, color = '#11606e', label = 'Earnings' }: 
           <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#6b7280' }} axisLine={false} tickLine={false} />
           <YAxis     tick={{ fontSize: 11, fill: '#6b7280' }} axisLine={false} tickLine={false} />
           <Tooltip
-            contentStyle={{ background: '#0a3a40', border: 'none', borderRadius: 12, color: '#fff', fontSize: 12 }}
+            contentStyle={{ background: '#0B4A55', border: 'none', borderRadius: 12, color: '#fff', fontSize: 12 }}
             formatter={(value: any) => [`$${Number(value ?? 0).toLocaleString()}`, label]}
           />
           <Area

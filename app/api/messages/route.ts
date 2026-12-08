@@ -55,7 +55,6 @@ export async function GET(req: NextRequest) {
       return {
         id: pid,
         name: user?.name ?? `User (${pid.slice(0, 6)})`,
-        email: user?.email ?? '',
         role: user?.role ?? 'FREELANCER',
         avatar: user?.name?.[0] ?? 'U',
         image: user?.image,

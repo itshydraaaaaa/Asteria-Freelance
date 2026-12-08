@@ -21,7 +21,7 @@ export function TestimonialsSection() {
     <section className="bg-white py-24">
       <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
         <p className="font-mono text-ast-primary text-xs tracking-[0.3em] uppercase mb-3">Testimonials</p>
-        <h2 className="font-heading font-bold text-4xl lg:text-5xl text-black mb-16">What Clients Say</h2>
+        <h2 className="font-display text-4xl lg:text-5xl text-black mb-16">What Clients Say</h2>
 
         <div className="relative min-h-48">
           <AnimatePresence mode="wait">

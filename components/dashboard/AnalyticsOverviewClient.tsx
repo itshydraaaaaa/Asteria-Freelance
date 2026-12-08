@@ -142,7 +142,7 @@ export function AnalyticsOverviewClient({
   return (
     <div className={`space-y-6 ${isRTL ? 'text-right' : 'text-left'}`} dir={dir}>
       <div className="mb-8">
-        <h1 className="font-heading font-bold text-3xl text-black">{t('analyticsTitle')}</h1>
+        <h1 className="font-display text-3xl text-black">{t('analyticsTitle')}</h1>
         <p className="text-ast-gray text-xs mt-1">{t('analyticsSubtitle')}</p>
       </div>
 
@@ -171,7 +171,7 @@ export function AnalyticsOverviewClient({
         <div className="bg-white rounded-3xl border border-black/8 p-6 shadow-sm">
           <h3 className="font-semibold text-black mb-1">{t('analyticsContractsVolume')}</h3>
           <p className="text-ast-gray text-xs mb-4">{t('analyticsContractsDesc')}</p>
-          <DashboardChart data={ordersSeries} color="#4CB4E7" label="Contracts" />
+          <DashboardChart data={ordersSeries} color="#13A4A4" label="Contracts" />
         </div>
       </div>
     </div>

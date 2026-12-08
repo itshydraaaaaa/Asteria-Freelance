@@ -33,8 +33,23 @@ export async function POST(req: NextRequest) {
     const paymentType = session.metadata?.paymentType || 'ORDER_PAYMENT'
     const exchangeRateApplied = session.metadata?.exchangeRateApplied ? parseFloat(session.metadata.exchangeRateApplied) : undefined
 
+    if (session.payment_status !== 'paid') {
+      logger.audit('STRIPE_SESSION_NOT_PAID', `Checkout ${session.id} completed with status ${session.payment_status}`, { sessionId: session.id })
+      return NextResponse.json({ received: true })
+    }
+
     try {
       if (orderId && tndAmount > 0) {
+        const existing = await db.order.findUnique({ where: { id: orderId } })
+        if (!existing) throw new Error(`Order ${orderId} not found`)
+        if (Math.abs(Number(existing.amount) - tndAmount) > 0.01) {
+          throw new Error(`Paid amount ${tndAmount} does not match order amount ${existing.amount}`)
+        }
+        if (existing.status !== 'PENDING') {
+          // already processed (Stripe retries) — acknowledge without re-applying
+          return NextResponse.json({ received: true })
+        }
+
         // 1. Activate order
         const updatedOrder = await db.order.update({
           where: { id: orderId },

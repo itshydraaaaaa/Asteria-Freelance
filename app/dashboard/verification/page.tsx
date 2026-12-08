@@ -223,7 +223,7 @@ export default function VerificationPage() {
           <ShieldCheck size={26} />
         </div>
         <div>
-          <h1 className="font-heading font-bold text-3xl text-black">{t('kycTitle')}</h1>
+          <h1 className="font-display text-3xl text-black">{t('kycTitle')}</h1>
           <p className="text-ast-gray text-sm mt-0.5">
             {t('kycSubtitle')}
           </p>

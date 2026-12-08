@@ -14,9 +14,20 @@ import { db } from '@/lib/db'
 
 function getServiceClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  // Money movement must run with the service role: the wallet RPCs are not
+  // executable by anon/authenticated (see migration 20261208000000).
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || !key || url.includes('placeholder') || key === 'placeholder') return null
   return createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } })
+}
+
+/**
+ * In production the atomic Postgres RPCs are the only allowed path for money.
+ * If they fail we must surface the error, never fall back to a non-atomic
+ * read-modify-write (that is exactly how double-spends happen).
+ */
+function strictLedger(): boolean {
+  return process.env.NODE_ENV === 'production' && process.env.ALLOW_MEMORY_DB !== 'true'
 }
 
 export const PLATFORM_TREASURY_USER_ID = '00000000-0000-4000-8000-000000000000'
@@ -240,13 +251,13 @@ export async function getBalance(userId: string): Promise<number> {
     const supabase = getServiceClient()
     if (supabase) {
       const { data, error } = await supabase
-        .from('users')
-        .select('wallet_balance')
+        .from('User')
+        .select('walletBalance')
         .eq('id', targetId)
         .single()
 
       if (!error && data) {
-        return Number(data.wallet_balance ?? 0)
+        return Number(data.walletBalance ?? 0)
       }
     }
   } catch {}
@@ -272,6 +283,7 @@ async function _creditWalletInternal(
     if (existing) return existing
   }
 
+  let rpcFailure: string | null = null
   try {
     const supabase = getServiceClient()
     if (supabase) {
@@ -288,8 +300,12 @@ async function _creditWalletInternal(
       if (!error && data) {
         return mapEntry(data)
       }
+      rpcFailure = error?.message || 'empty RPC result'
     }
-  } catch {}
+  } catch (e: any) { rpcFailure = e?.message || String(e) }
+  if (strictLedger()) {
+    throw new Error(`[ledger] credit_wallet failed: ${rpcFailure ?? 'service client unavailable'}`)
+  }
 
   // In-memory fallback
   const u = await db.user.findUnique({ where: { id: targetUserId } })
@@ -338,6 +354,7 @@ async function _debitWalletInternal(
     if (existing) return existing
   }
 
+  let rpcFailure: string | null = null
   try {
     const supabase = getServiceClient()
     if (supabase) {
@@ -354,8 +371,12 @@ async function _debitWalletInternal(
       if (!error && data) {
         return mapEntry(data)
       }
+      rpcFailure = error?.message || 'empty RPC result'
     }
-  } catch {}
+  } catch (e: any) { rpcFailure = e?.message || String(e) }
+  if (strictLedger()) {
+    throw new Error(`[ledger] debit_wallet failed: ${rpcFailure ?? 'service client unavailable'}`)
+  }
 
   // In-memory fallback with atomic balance verification
   const u = await db.user.findUnique({ where: { id: targetUserId } })
@@ -433,6 +454,7 @@ export async function processEscrowRelease(
     const platformFee = feeCents / 100
     const sellerPayout = sellerPayoutCents / 100
 
+    let rpcFailure: string | null = null
     try {
       const supabase = getServiceClient()
       if (supabase) {
@@ -446,8 +468,12 @@ export async function processEscrowRelease(
             platformFee: Number(data.platform_fee),
           }
         }
+        rpcFailure = error?.message || data?.error || 'escrow release rejected'
       }
-    } catch {}
+    } catch (e: any) { rpcFailure = e?.message || String(e) }
+    if (strictLedger()) {
+      throw new Error(`[ledger] execute_escrow_release failed: ${rpcFailure ?? 'service client unavailable'}`)
+    }
 
     await _creditWalletInternal(sellerId, sellerPayout, 'RELEASE', {
       orderId,
@@ -522,14 +548,15 @@ export async function getLedgerHistory(
   try {
     const supabase = getServiceClient()
     if (supabase) {
-      const { data, error } = await supabase
-        .from('wallet_transactions')
+      let q = supabase
+        .from('WalletLedger')
         .select('*')
-        .eq('user_id', userId)
         .order('created_at', { ascending: false })
         .limit(limit)
+      if (userId !== 'all') q = q.eq('user_id', userId)
+      const { data, error } = await q
 
-      if (!error && data && data.length > 0) {
+      if (!error && data) {
         return data.map(mapEntry)
       }
     }
@@ -545,7 +572,7 @@ export const getTransactionHistory = getLedgerHistory
 export async function getReconciliationReport(): Promise<ReconciliationReport> {
   const users = await db.user.findMany()
   const orders = await db.order.findMany()
-  const txs = getInMemoryTxs()
+  const txs = await getLedgerHistory('all', 10000)
 
   const totalUserBalances = Math.round(users.reduce((s, u) => s + (u.walletBalance || 0), 0) * 100) / 100
   const activeOrders = orders.filter(o => o.status === 'ACTIVE' || o.status === 'PENDING')

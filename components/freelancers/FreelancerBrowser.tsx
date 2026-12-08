@@ -75,7 +75,7 @@ export function FreelancerBrowser({ freelancers, categories }: { freelancers: an
         <p className="font-mono text-ast-primary text-xs tracking-[0.3em] uppercase mb-2">
           {t('freelancersHeaderTag')}
         </p>
-        <h1 className="font-heading font-bold text-5xl text-black">
+        <h1 className="font-display text-5xl text-black">
           {t('freelancersHeaderTitle')}
         </h1>
         <p className="text-ast-gray mt-3 text-lg">

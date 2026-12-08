@@ -1,5 +1,6 @@
 'use client'
 
+import { AsteriaFreelanceLogo, AsteriaMark } from '@/components/brand/AsteriaLogo'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -157,33 +158,20 @@ export function Navbar() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'h-16 shadow-lg bg-[rgba(10,58,64,0.98)]' : 'h-20 bg-[rgba(10,58,64,0.92)]'
+          scrolled ? 'h-16 bg-[rgba(11,15,20,0.97)]' : 'h-20 bg-[rgba(11,15,20,0.80)]'
         }`}
         style={{
           backdropFilter:     'blur(24px)',
           WebkitBackdropFilter: 'blur(24px)',
-          borderBottom:       scrolled ? '1px solid rgba(96,200,212,0.30)' : '1px solid rgba(96,200,212,0.12)',
+          borderBottom:       scrolled ? '1px solid rgba(246,246,244,0.12)' : '1px solid rgba(246,246,244,0.06)',
           boxShadow:          scrolled ? '0 4px 40px rgba(0,0,0,0.3)' : 'none',
         }}
       >
         <div className="max-w-7xl mx-auto h-full px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
 
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="relative">
-              <div className="absolute inset-0 bg-ast-light/25 blur-md rounded-full group-hover:bg-ast-light/50 group-hover:scale-110 transition-all duration-500" />
-              <Image
-                src="/logo.png"
-                alt="Asteria Logo"
-                width={36}
-                height={36}
-                priority
-                className="relative w-8 h-8 md:w-9 md:h-9 object-contain drop-shadow-[0_0_12px_rgba(96,200,212,0.6)] group-hover:drop-shadow-[0_0_20px_rgba(96,200,212,0.9)] transition-all duration-500 group-hover:rotate-[5deg]"
-              />
-            </div>
-            <span className="font-heading font-bold text-white text-lg tracking-wide">
-              A<span className="text-white/75">STERIA</span>
-            </span>
+          <Link href="/" className="flex items-center shrink-0" aria-label="Asteria Freelance home">
+            <AsteriaFreelanceLogo variant="white" height={scrolled ? 36 : 42} priority />
           </Link>
 
           {/* Desktop Nav Links */}
@@ -345,19 +333,8 @@ export function Navbar() {
                 </Link>
                 <Link
                   href="/register"
-                  className="relative overflow-hidden inline-flex items-center gap-1.5 text-sm font-bold text-ast-dark bg-ast-light hover:bg-ast-sky rounded-full px-5 py-2 transition-all hover:scale-105 active:scale-95 shadow-md shadow-ast-light/30"
-                  style={{ animation: 'none' }}
+                  className="inline-flex items-center text-sm font-semibold text-ast-navy bg-ast-aqua hover:bg-ast-ivory rounded-control px-5 py-2 transition-colors"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 pointer-events-none"
-                    style={{
-                      background: 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%)',
-                      transform: 'skewX(-20deg)',
-                      animation: 'shimmer 2.5s infinite',
-                    }}
-                  />
-                  <Sparkles size={14} />
                   {t('navJoinFree')}
                 </Link>
               </>

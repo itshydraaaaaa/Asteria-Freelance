@@ -17,15 +17,15 @@ describe('Platform Settings & Multi-Language Localization Tests', () => {
       }
     })
 
-    it('has accurate Tunisian Arabic translations for key navigation and settings items', () => {
-      expect(TRANSLATIONS.Arabic.navOverview).toBe('نظرة عامة')
+    it('has Tunisian Derja translations for key navigation and settings items', () => {
+      expect(TRANSLATIONS.Arabic.navOverview).toBe('الملخص')
       expect(TRANSLATIONS.Arabic.navVerification).toContain('CIN')
       expect(TRANSLATIONS.Arabic.navWallet).toContain('TND')
-      expect(TRANSLATIONS.Arabic.settingsTitle).toBe('إعدادات المنصة')
+      expect(TRANSLATIONS.Arabic.settingsTitle).toBe('الإعدادات')
       expect(TRANSLATIONS.Arabic.timezoneDesc).toContain('تونس')
-      expect(TRANSLATIONS.Arabic.navExplore).toBe('استكشاف')
-      expect(TRANSLATIONS.Arabic.navFreelancers).toBe('المستقلون')
-      expect(TRANSLATIONS.Arabic.navJobs).toBe('المشاريع')
+      expect(TRANSLATIONS.Arabic.navExplore).toBe('اكتشف')
+      expect(TRANSLATIONS.Arabic.navFreelancers).toBe('الفريلانسرز')
+      expect(TRANSLATIONS.Arabic.navJobs).toBe('البروجيات')
       expect(TRANSLATIONS.Arabic.heroBadge).toContain('أستيريا')
     })
   })

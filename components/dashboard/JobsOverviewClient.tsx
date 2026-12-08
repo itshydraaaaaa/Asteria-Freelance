@@ -21,7 +21,7 @@ export function JobsOverviewClient({ jobs, allProposals }: Props) {
   return (
     <div className={`space-y-8 ${isRTL ? 'text-right' : 'text-left'}`} dir={dir}>
       {/* Header Banner */}
-      <div className="rounded-[28px] border border-black/8 bg-gradient-to-br from-[#0a3a40] via-[#11606e] to-[#60c8d4] p-8 text-white shadow-sm">
+      <div className="rounded-[28px] border border-black/8 bg-ast-dark bg-lattice-dark-overlay p-8 text-white shadow-sm">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-2 mb-2">
@@ -29,7 +29,7 @@ export function JobsOverviewClient({ jobs, allProposals }: Props) {
                 {t('dashClientWorkspace')}
               </span>
             </div>
-            <h1 className="font-heading text-3xl font-bold tracking-tight md:text-4xl text-white">
+            <h1 className="font-display text-3xl tracking-tight md:text-4xl text-white">
               {t('jobsTitle')}
             </h1>
             <p className="mt-2 max-w-xl text-sm text-white/80 leading-relaxed">

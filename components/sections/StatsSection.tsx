@@ -55,7 +55,7 @@ export function StatsSection() {
         >
           {items.map((s, i) => (
             <motion.div key={i} variants={fadeUp} className="text-center">
-              <p className="font-heading font-bold text-4xl lg:text-5xl text-ast-light mb-2">{s.value}</p>
+              <p className="font-display text-4xl lg:text-5xl text-ast-light mb-2">{s.value}</p>
               <p className="text-white/50 text-sm tracking-wide">{s.label}</p>
             </motion.div>
           ))}

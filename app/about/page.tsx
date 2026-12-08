@@ -46,7 +46,7 @@ export default function AboutPage() {
               Our Story
             </span>
           </div>
-          <h1 className="font-heading font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
             Building the freelance economy<br />
             <span className="text-ast-light">Tunisia deserves</span>
           </h1>
@@ -74,7 +74,7 @@ export default function AboutPage() {
             <p className="font-mono text-ast-primary text-xs tracking-[0.3em] uppercase mb-3 font-semibold">
               The Problem We Solve
             </p>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-black mb-6">
+            <h2 className="font-display text-3xl sm:text-4xl text-black mb-6">
               The MENA talent gap is real — and Tunisia is where we start
             </h2>
           </div>
@@ -100,7 +100,7 @@ export default function AboutPage() {
             <p className="font-mono text-ast-primary text-xs tracking-[0.3em] uppercase mb-3 font-semibold">
               What We Stand For
             </p>
-            <h2 className="font-heading font-bold text-4xl text-black">Our Values</h2>
+            <h2 className="font-display text-4xl text-black">Our Values</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {VALUES.map(({ Icon, title, desc }) => (
@@ -119,7 +119,7 @@ export default function AboutPage() {
       {/* 2.6 Call to Action */}
       <section className="py-24 px-6 bg-ast-dark text-white text-center">
         <div className="max-w-2xl mx-auto space-y-6">
-          <h2 className="font-heading font-bold text-4xl text-white">Ready to join the ecosystem?</h2>
+          <h2 className="font-display text-4xl text-white">Ready to join the ecosystem?</h2>
           <p className="text-white/70 text-lg">Whether you&apos;re hiring or looking for work, Asteria is built for you.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
             <Link

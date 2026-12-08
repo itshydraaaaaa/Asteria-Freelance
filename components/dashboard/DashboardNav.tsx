@@ -1,4 +1,5 @@
 'use client'
+import { AsteriaFreelanceLogo, AsteriaMark } from '@/components/brand/AsteriaLogo'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
@@ -78,20 +79,8 @@ export function DashboardNav({ name, email, role, initials, image, isMobileDrawe
   return (
     <aside className={asideClasses}>
       <div className="mb-8 px-2 flex items-center justify-between">
-        <Link href="/" onClick={onClose} className="flex items-center gap-2.5 group">
-          <div className="relative">
-            <div className="absolute inset-0 bg-ast-light/30 blur-sm rounded-full group-hover:scale-110 transition-all duration-300" />
-            <Image
-              src="/logo.png"
-              alt="Asteria Logo"
-              width={32}
-              height={32}
-              className="relative w-8 h-8 object-contain drop-shadow-sm transition-transform group-hover:scale-105"
-            />
-          </div>
-          <span className="font-heading font-bold text-black text-base tracking-wide">
-            ASTERIA
-          </span>
+        <Link href="/" onClick={onClose} className="flex items-center" aria-label="Asteria Freelance home">
+          <AsteriaFreelanceLogo variant="navy" height={28} />
         </Link>
         {isMobileDrawer && (
           <button onClick={onClose} className="p-1.5 rounded-full hover:bg-black/5 text-ast-gray hover:text-black">

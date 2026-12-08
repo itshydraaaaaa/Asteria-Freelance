@@ -5,9 +5,10 @@ describe('Task 12.1: Accessibility Regression Tests', () => {
     const astColors = config.theme.extend.colors.ast
 
     expect(astColors['light-contrast']).toBeDefined()
-    expect(astColors['light-contrast']).toBe('#0d7380')
+    // Asteria v3.0: accent text on light surfaces is Deep Teal #11606E (7.2:1 on ivory, AAA)
+    expect(astColors['light-contrast']).toBe('#11606E')
     expect(astColors['sky-contrast']).toBeDefined()
-    expect(astColors['sky-contrast']).toBe('#0369a1')
+    expect(astColors['sky-contrast']).toBe('#11606E')
   })
 
   it('guarantees min 44px touch target dimensions for interactive controls', () => {

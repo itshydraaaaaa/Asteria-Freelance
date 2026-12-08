@@ -1,4 +1,5 @@
 'use client'
+import { AsteriaFreelanceLogo, AsteriaMark } from '@/components/brand/AsteriaLogo'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
@@ -40,21 +41,14 @@ export function Footer() {
   ]
 
   return (
-    <footer className="bg-ast-dark border-t border-ast-light/10 pt-16 pb-8">
+    <footer className="bg-ast-navy border-t border-ast-ivory/10 pt-16 pb-8 text-ast-ivory">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           <div>
-            <Link href="/" className="flex items-center gap-2.5 mb-4 group">
-              <Image
-                src="/logo.png"
-                alt="Asteria Logo"
-                width={28}
-                height={28}
-                className="w-7 h-7 object-contain drop-shadow-sm transition-transform group-hover:scale-105"
-              />
-              <span className="font-heading font-bold text-white text-base tracking-wide">ASTERIA</span>
+            <Link href="/" className="inline-flex mb-5" aria-label="Asteria Freelance home">
+              <AsteriaFreelanceLogo variant="white" height={34} />
             </Link>
-            <p className="text-slate-300 text-sm leading-relaxed max-w-xs">
+            <p className="text-ast-ivory/60 text-sm leading-relaxed max-w-xs">
               {t('footerDesc')}
             </p>
           </div>
@@ -65,7 +59,7 @@ export function Footer() {
               <ul className="space-y-2">
                 {section.items.map(item => (
                   <li key={item.label}>
-                    <Link href={item.href} className="text-slate-300 hover:text-white text-sm transition-colors">
+                    <Link href={item.href} className="text-ast-ivory/60 hover:text-white text-sm transition-colors">
                       {item.label}
                     </Link>
                   </li>
@@ -76,7 +70,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-ast-light/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-slate-300 text-sm">
+          <p className="text-ast-ivory/60 text-sm">
             © 2026 Asteria Freelance. {t('footerRights')}
           </p>
           <div className="flex items-center gap-4">

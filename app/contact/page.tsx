@@ -35,7 +35,7 @@ export default function ContactPage() {
       <div className="max-w-6xl mx-auto px-6 lg:px-12">
         <div className="text-center mb-14">
           <p className="font-mono text-ast-primary text-xs tracking-[0.3em] uppercase mb-3">Support</p>
-          <h1 className="font-heading font-bold text-5xl text-black mb-3">Get in touch</h1>
+          <h1 className="font-display text-5xl text-black mb-3">Get in touch</h1>
           <p className="text-ast-gray text-lg">We typically respond within 2 business hours.</p>
         </div>
 

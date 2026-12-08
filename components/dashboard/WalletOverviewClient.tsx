@@ -39,7 +39,7 @@ export function WalletOverviewClient({
             <Wallet size={20} className="text-white" />
           </div>
           <div>
-            <h1 className="font-heading font-bold text-3xl text-black">{t('walletTitle')}</h1>
+            <h1 className="font-display text-3xl text-black">{t('walletTitle')}</h1>
             <p className="text-ast-gray text-xs">{t('walletSubtitle')}</p>
           </div>
         </div>

@@ -167,7 +167,7 @@ export default function PostJobPage() {
             <Briefcase size={18} className="text-white" />
           </div>
           <div>
-            <h1 className="font-heading font-bold text-3xl text-black">Post a Job</h1>
+            <h1 className="font-display text-3xl text-black">Post a Job</h1>
             <p className="text-ast-gray text-sm">Connect with elite MENA freelancers</p>
           </div>
         </div>

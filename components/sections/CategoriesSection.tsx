@@ -41,7 +41,7 @@ export function CategoriesSection({ categoryCounts = {} }: Props) {
           <p className="font-mono text-ast-primary text-xs tracking-[0.3em] uppercase mb-2">
             {t('catBrowseBy')}
           </p>
-          <h2 className="font-heading font-bold text-4xl text-black">
+          <h2 className="font-display text-4xl text-black">
             {t('catPopular')}
           </h2>
         </div>

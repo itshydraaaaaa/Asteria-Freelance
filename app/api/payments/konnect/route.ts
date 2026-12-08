@@ -19,9 +19,12 @@ export async function POST(req: NextRequest) {
 
     if (action === 'INITIATE_PAYMENT') {
       const session = await auth()
-      const effectiveUserId = session?.user?.id || userId
-      if (!effectiveUserId || !amount || amount <= 0) {
-        return NextResponse.json({ error: 'Valid user ID and positive amount required' }, { status: 400 })
+      if (!session?.user?.id) {
+        return NextResponse.json({ error: 'Authentication required' }, { status: 401 })
+      }
+      const numericAmount = Number(amount)
+      if (!Number.isFinite(numericAmount) || numericAmount <= 0 || numericAmount > 20000) {
+        return NextResponse.json({ error: 'Valid positive amount required' }, { status: 400 })
       }
 
       const ref = `konnect_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`
@@ -31,7 +34,7 @@ export async function POST(req: NextRequest) {
         success: true,
         paymentRef: ref,
         payUrl,
-        amount: Number(amount),
+        amount: numericAmount,
         currency: 'TND',
         gateway: 'KONNECT_SANDBOX',
       }, { status: 200 })
@@ -70,6 +73,16 @@ export async function POST(req: NextRequest) {
       }
 
       if (orderId) {
+        const order = await db.order.findUnique({ where: { id: String(orderId) } })
+        if (!order) {
+          return NextResponse.json({ error: 'Order not found' }, { status: 404 })
+        }
+        if (Math.abs(Number(order.amount) - Number(amount)) > 0.01) {
+          return NextResponse.json({ error: 'Paid amount does not match order amount' }, { status: 400 })
+        }
+        if (order.status !== 'PENDING') {
+          return NextResponse.json({ verified: true, status: 'ALREADY_PROCESSED' }, { status: 200 })
+        }
         await db.order.update({
           where: { id: orderId },
           data: { status: 'ACTIVE' },
@@ -97,6 +110,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid action. Supported: INITIATE_PAYMENT, WEBHOOK' }, { status: 400 })
   } catch (err: any) {
     console.error('POST /api/payments/konnect error:', err)
-    return NextResponse.json({ error: err.message || 'Konnect gateway error' }, { status: 500 })
+    return NextResponse.json({ error: 'Konnect gateway error' }, { status: 500 })
   }
 }

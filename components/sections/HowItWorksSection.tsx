@@ -46,7 +46,7 @@ export function HowItWorksSection() {
           <p className="font-mono text-ast-primary text-xs tracking-[0.3em] uppercase mb-3">
             {t('hiwProcess')}
           </p>
-          <h2 className="font-heading font-bold text-5xl lg:text-6xl text-black tracking-tight">
+          <h2 className="font-display text-5xl lg:text-6xl text-black tracking-tight">
             {t('hiwTitle')}
           </h2>
           <p className="text-ast-gray mt-4 max-w-xl mx-auto text-lg">
@@ -66,7 +66,7 @@ export function HowItWorksSection() {
                   <span className={`font-mono text-sm tracking-[0.28em] ${step.accent} mb-3 block`}>
                     {t('stepLabel')} {step.num}
                   </span>
-                  <h3 className="font-heading font-bold text-3xl lg:text-4xl text-black mb-4">{step.title}</h3>
+                  <h3 className="font-display text-3xl lg:text-4xl text-black mb-4">{step.title}</h3>
                   <p className="text-ast-gray text-lg leading-relaxed max-w-md">{step.body}</p>
                   <div className={`mt-6 inline-flex items-center gap-2 border ${step.border} rounded-full px-4 py-2`}> 
                     <span className={`w-2 h-2 rounded-full ${step.accent.replace('text-', 'bg-')} animate-pulse`} />

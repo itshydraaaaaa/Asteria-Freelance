@@ -1,5 +1,6 @@
 'use client'
 
+import { AsteriaFreelanceLogo } from '@/components/brand/AsteriaLogo'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
@@ -51,19 +52,9 @@ export function ResponsiveDashboardWrapper({ name, email, role, initials, image,
           <Menu size={20} />
         </button>
 
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="relative">
-            <div className="absolute inset-0 bg-ast-light/30 blur-sm rounded-full group-hover:scale-110 transition-all duration-300" />
-            <Image
-              src="/logo.png"
-              alt="Asteria Logo"
-              width={28}
-              height={28}
-              className="relative w-7 h-7 object-contain drop-shadow-sm transition-transform group-hover:scale-105"
-            />
-          </div>
-          <span className="font-heading font-bold text-black text-sm tracking-wider">ASTERIA</span>
-        </Link>
+        <Link href="/" className="flex items-center" aria-label="Asteria Freelance home">
+            <AsteriaFreelanceLogo variant="navy" height={30} priority />
+          </Link>
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher theme="light" compact={true} />

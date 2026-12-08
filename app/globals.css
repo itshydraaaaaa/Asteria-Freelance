@@ -11,21 +11,27 @@
   }
   body {
     @apply bg-ast-surface text-black antialiased;
-    /* Exo 2 for headings, Plus Jakarta Sans for body — Inter & JetBrains dropped to reduce CSS chunks */
-    --font-heading: var(--font-exo2), 'Exo 2', system-ui, sans-serif;
-    --font-body: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, 'Courier New', monospace;
+    /* Asteria v3.0: Instrument Serif (display) · Manrope (product UI) · JetBrains Mono (slates) */
+    --font-display: var(--font-instrument), 'Instrument Serif', Georgia, serif;
+    --font-heading: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+    --font-body: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+    --font-mono: var(--font-jbmono), 'JetBrains Mono', ui-monospace, monospace;
     overflow-x: hidden;
   }
   *, *::before, *::after { box-sizing: border-box; }
   input, textarea, select { cursor: auto !important; }
   a { @apply transition-colors; }
   a:hover { @apply text-ast-primary; }
+  /* Focus: 2px teal-400 ring + 4px soft halo, always visible */
   :focus-visible {
-    outline: 2px solid #60c8d4;
-    outline-offset: 3px;
+    outline: 2px solid #60C8D4;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px rgba(96, 200, 212, 0.18);
   }
-  ::selection { background: #60c8d4; color: #0a3a40; }
+  ::selection { background: #50CBD4; color: #0B0F14; }
+
+  /* Display type: Instrument Serif has a single 400 weight — never fake-bold it */
+  .font-display { font-weight: 400 !important; letter-spacing: -0.01em; line-height: 0.95; }
 
   @keyframes shimmer {
     0%   { transform: translateX(-100%) skewX(-20deg); }
@@ -65,12 +71,12 @@
     @apply bg-transparent border rounded-lg px-3 py-2 text-sm transition-transform duration-180 ease-out will-change-transform;
     border-color: rgba(0,0,0,0.08);
   }
-  .btn-ghost:hover { transform: translate3d(0, -3px, 0) scale(1.01); box-shadow: 0 6px 20px rgba(10,58,64,0.06); }
+  .btn-ghost:hover { transform: translate3d(0, -3px, 0) scale(1.01); box-shadow: 0 6px 20px rgba(11,74,85,0.06); }
 
   .card-hover { @apply rounded-2xl bg-white border p-4 transition-all duration-200 will-change-transform; border-color: rgba(0,0,0,0.08); }
-  .card-hover:hover { transform: translate3d(0, -6px, 0); box-shadow: 0 10px 30px rgba(10,58,64,0.08); }
+  .card-hover:hover { transform: translate3d(0, -6px, 0); box-shadow: 0 10px 30px rgba(11,74,85,0.08); }
 
-  .focus-ring-primary:focus { outline: none; box-shadow: 0 0 0 6px rgba(96,200,212,0.12); border-color: #60c8d4; }
+  .focus-ring-primary:focus { outline: none; box-shadow: 0 0 0 6px rgba(96,200,212,0.12); border-color: #60C8D4; }
 }
 
 @layer utilities {
@@ -78,4 +84,25 @@
   .animate-float   { animation: float 4s ease-in-out infinite; }
   .animate-spin-slow { animation: spin-slow 8s linear infinite; }
   .will-change-transform { will-change: transform; }
+}
+
+/* ── Asteria graphic language ─────────────────────────────────────────── */
+@layer components {
+  /* Lattice: Asteria Freelance's division pattern */
+  .bg-lattice-dark  { background-color: #0B0F14; background-image: url('/brand/lattice-dark-soft.svg'); background-size: 720px; }
+  .bg-lattice-light { background-color: #F6F6F4; background-image: url('/brand/lattice-light-soft.svg'); background-size: 720px; }
+  /* Frame marks: crop corners used on every Asteria frame */
+  .frame-marks { position: relative; }
+  .frame-marks::before, .frame-marks::after {
+    content: ''; position: absolute; width: 18px; height: 18px; pointer-events: none;
+    border-color: currentColor; opacity: .35;
+  }
+  .frame-marks::before { top: 12px; left: 12px; border-top: 1px solid; border-left: 1px solid; }
+  .frame-marks::after  { bottom: 12px; right: 12px; border-bottom: 1px solid; border-right: 1px solid; }
+  .slate { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+}
+
+@layer components {
+  /* dark product panels carry the lattice faintly */
+  .bg-lattice-dark-overlay { background-image: url('/brand/lattice-dark-soft.svg'); background-size: 560px; background-blend-mode: soft-light; }
 }

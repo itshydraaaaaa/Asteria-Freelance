@@ -14,7 +14,7 @@ export default function AdminRunbookPage() {
               <span>/</span>
               <span className="text-black font-semibold">Operations Runbook</span>
             </div>
-            <h1 className="font-heading font-bold text-3xl text-black">Incident & Outage Runbooks</h1>
+            <h1 className="font-display text-3xl text-black">Incident & Outage Runbooks</h1>
             <p className="text-ast-gray text-sm mt-1">Standard Operating Procedures (SOP) for payment gateways, KYC provider outages, and dispute freezes.</p>
           </div>
           <Link

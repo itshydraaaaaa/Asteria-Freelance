@@ -9,7 +9,7 @@ import { SupportedLanguage } from '@/lib/i18n/translations'
 const LANGUAGES: { id: SupportedLanguage; label: string; flag: string; native: string }[] = [
   { id: 'English', label: 'English', flag: '🇬🇧', native: 'English' },
   { id: 'French',  label: 'Français', flag: '🇫🇷', native: 'Français' },
-  { id: 'Arabic',  label: 'العربية', flag: '🇹🇳', native: 'تونس (الدارجة)' },
+  { id: 'Arabic',  label: 'تونسي', flag: '🇹🇳', native: 'الدارجة التونسية' },
 ]
 
 interface LanguageSwitcherProps {
@@ -80,7 +80,7 @@ export function LanguageSwitcher({
         </span>
         {!compact && (
           <span className="tracking-wide">
-            {current.id === 'Arabic' ? 'عربي' : current.id === 'French' ? 'FR' : 'EN'}
+            {current.id === 'Arabic' ? 'تونسي' : current.id === 'French' ? 'FR' : 'EN'}
           </span>
         )}
         <ChevronDown
@@ -107,7 +107,7 @@ export function LanguageSwitcher({
             }`}
           >
             <div className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-ast-light/80 border-b border-white/10 mb-1">
-              Select Language / اختر اللغة
+              Select Language / اختار اللغة
             </div>
 
             {LANGUAGES.map((lang) => {

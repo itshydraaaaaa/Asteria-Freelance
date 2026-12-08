@@ -82,7 +82,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
 
   return (
     <div dir={dir} className={isRTL ? 'text-right' : 'text-left'}>
-      <h1 className="font-heading font-bold text-3xl text-black mb-8">{t('profileTitle')}</h1>
+      <h1 className="font-display text-3xl text-black mb-8">{t('profileTitle')}</h1>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       
       {/* LEFT SIDEBAR: PROFILE CARD */}

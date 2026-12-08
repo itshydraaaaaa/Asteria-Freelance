@@ -1,12 +1,39 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
+function b64urlToBytes(input: string): Uint8Array<ArrayBuffer> {
+  const b64 = input.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((input.length + 3) % 4)
+  const bin = atob(b64)
+  const out = new Uint8Array(new ArrayBuffer(bin.length))
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
+  return out
+}
+
+/** Edge-runtime twin of verifySessionToken() in lib/auth.ts (HMAC-SHA256). */
+async function hasValidSessionToken(token: string | undefined): Promise<boolean> {
+  const secret = process.env.JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!secret || !token) return false
+  const [payload, signature] = token.split('.')
+  if (!payload || !signature) return false
+  try {
+    const key = await crypto.subtle.importKey(
+      'raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']
+    )
+    const ok = await crypto.subtle.verify('HMAC', key, b64urlToBytes(signature), new TextEncoder().encode(payload))
+    if (!ok) return false
+    const data = JSON.parse(new TextDecoder().decode(b64urlToBytes(payload)))
+    return Boolean(data?.userId && data?.exp && data.exp > Date.now())
+  } catch {
+    return false
+  }
+}
+
 export async function middleware(request: NextRequest) {
   const isDev = process.env.NODE_ENV !== 'production'
 
   const cspHeader = `
     default-src 'self';
-    script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://cdn.jsdelivr.net https://sandbox.flouci.com;
+    script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval'" : ''} https://js.stripe.com https://cdn.jsdelivr.net https://sandbox.flouci.com;
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
     img-src 'self' blob: data: https://utfs.io https://avatars.githubusercontent.com https://lh3.googleusercontent.com https://images.unsplash.com https://*.stripe.com https://*.supabase.co;
     font-src 'self' https://fonts.gstatic.com;
@@ -40,7 +67,7 @@ export async function middleware(request: NextRequest) {
 
   // ── 1. Check signed session token ──────────────────────────────────────────
   const sessionToken = request.cookies.get('auth_session_token')?.value
-  if (sessionToken && sessionToken.includes('.')) {
+  if (await hasValidSessionToken(sessionToken)) {
     return response
   }
 
