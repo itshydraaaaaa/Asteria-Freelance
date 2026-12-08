@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { GigCover } from '@/components/gigs/GigCover'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -102,17 +103,7 @@ export function FeaturedGigsSection() {
                   >
                     <motion.div variants={microHover} initial="rest" whileHover="hover" whileTap={{ scale: 0.995 }}>
                       <div className="relative h-40 bg-gradient-to-br from-ast-dark to-ast-primary flex items-center justify-center overflow-hidden">
-                        {gig.image ? (
-                          <Image
-                            src={gig.image}
-                            alt={gig.title}
-                            fill
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                        ) : (
-                          <span className="font-mono text-ast-light/30 text-xs tracking-widest uppercase">{gig.category}</span>
-                        )}
+                        <GigCover src={gig.image} alt={gig.title} category={gig.category} />
                       </div>
                       <div className="p-5">
                         <span className="inline-block text-xs font-medium text-ast-primary bg-ast-muted rounded-full px-2.5 py-0.5 mb-3">

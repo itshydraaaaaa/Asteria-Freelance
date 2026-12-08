@@ -84,7 +84,7 @@ export function WalletOverviewClient({
             <div className={`w-9 h-9 rounded-xl ${bg} flex items-center justify-center mb-3`}>
               <Icon size={16} className={color} />
             </div>
-            <p className="text-ast-gray text-xs uppercase tracking-wider mb-1 font-semibold">{label}</p>
+            <p className="text-ast-gray text-xs mb-1 font-semibold">{label}</p>
             <p className="font-heading font-bold text-2xl text-black">{value}</p>
           </div>
         ))}
@@ -108,7 +108,7 @@ export function WalletOverviewClient({
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-black/8 text-left text-xs uppercase tracking-wider text-ast-gray bg-ast-surface/50">
+                    <tr className="border-b border-black/8 text-left text-xs text-ast-gray bg-ast-surface/50">
                       <th className="px-5 py-3 font-semibold">{t('ordersColGig')}</th>
                       <th className="px-5 py-3 font-semibold">{t('ordersColRole')}</th>
                       <th className="px-5 py-3 font-semibold">{t('ordersColEscrow')}</th>
@@ -157,7 +157,7 @@ export function WalletOverviewClient({
             </div>
 
             <div className="pt-2 border-t border-black/8">
-              <h4 className="text-xs font-bold text-black uppercase tracking-wider mb-2">
+              <h4 className="text-xs font-bold text-black mb-2">
                 {t('walletPayoutMethod')}
               </h4>
               <div className="space-y-1.5 text-xs text-ast-gray">

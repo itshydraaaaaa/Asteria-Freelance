@@ -178,7 +178,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           {!isEditing ? (
             <div className="space-y-6">
               <div>
-                <p className="text-xs font-medium text-ast-gray uppercase tracking-wider mb-2">{t('profileAboutMe')}</p>
+                <p className="text-xs font-medium text-ast-gray mb-2">{t('profileAboutMe')}</p>
                 <p className="text-sm text-black leading-relaxed whitespace-pre-wrap">
                   {form.bio || <span className="text-black/40 italic">{t('profileNoBio')}</span>}
                 </p>
@@ -186,7 +186,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
 
               {profile.role === 'FREELANCER' && (
                 <div>
-                  <p className="text-xs font-medium text-ast-gray uppercase tracking-wider mb-2">{t('profileSkills')}</p>
+                  <p className="text-xs font-medium text-ast-gray mb-2">{t('profileSkills')}</p>
                   {form.skills ? (
                     <div className="flex flex-wrap gap-2">
                       {form.skills.split(',').map(s => s.trim()).filter(Boolean).map(s => (
@@ -203,11 +203,11 @@ export function ProfileForm({ profile }: { profile: Profile }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
                 <div>
-                  <p className="text-xs font-medium text-ast-gray uppercase tracking-wider mb-1">{t('profileLanguages')}</p>
+                  <p className="text-xs font-medium text-ast-gray mb-1">{t('profileLanguages')}</p>
                   <p className="text-sm text-black">{form.languages || '—'}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-ast-gray uppercase tracking-wider mb-1">{t('profileWebsite')}</p>
+                  <p className="text-xs font-medium text-ast-gray mb-1">{t('profileWebsite')}</p>
                   {form.website ? (
                     <a href={form.website} target="_blank" rel="noreferrer" className="text-sm text-ast-primary hover:underline flex items-center gap-1.5">
                       <Globe size={14} /> {form.website.replace(/^https?:\/\//, '')}
@@ -223,7 +223,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
             /* 👉 EDIT MODE (The Form) */
             <form onSubmit={handleSave} className="space-y-5 animate-in fade-in duration-200">
               <div>
-                <label className="block text-xs font-medium text-ast-gray uppercase tracking-wider mb-1.5">{t('profileFullName')}</label>
+                <label className="block text-xs font-medium text-ast-gray mb-1.5">{t('profileFullName')}</label>
                 <div className="relative">
                   <User size={15} className={`absolute ${isRTL ? 'right-3.5' : 'left-3.5'} top-1/2 -translate-y-1/2 text-ast-gray`} />
                   <input value={form.name} onChange={handle('name')} placeholder={t('profileFullName')}
@@ -232,7 +232,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-ast-gray uppercase tracking-wider mb-1.5">{t('profileBio')}</label>
+                <label className="block text-xs font-medium text-ast-gray mb-1.5">{t('profileBio')}</label>
                 <div className="relative">
                   <FileText size={15} className={`absolute ${isRTL ? 'right-3.5' : 'left-3.5'} top-3.5 text-ast-gray`} />
                   <textarea value={form.bio} onChange={handle('bio')} placeholder={t('profileAboutMe')} rows={4}
@@ -242,7 +242,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-ast-gray uppercase tracking-wider mb-1.5">{t('profileLocation')}</label>
+                  <label className="block text-xs font-medium text-ast-gray mb-1.5">{t('profileLocation')}</label>
                   <div className="relative">
                     <MapPin size={15} className={`absolute ${isRTL ? 'right-3.5' : 'left-3.5'} top-1/2 -translate-y-1/2 text-ast-gray`} />
                     <input
@@ -262,7 +262,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-ast-gray uppercase tracking-wider mb-1.5">{t('profileWebsite')}</label>
+                  <label className="block text-xs font-medium text-ast-gray mb-1.5">{t('profileWebsite')}</label>
                   <div className="relative">
                     <Globe size={15} className={`absolute ${isRTL ? 'right-3.5' : 'left-3.5'} top-1/2 -translate-y-1/2 text-ast-gray`} />
                     <input value={form.website} onChange={handle('website')} placeholder="https://yoursite.com"
@@ -274,7 +274,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
               {profile.role === 'FREELANCER' && (
                 <>
                   <div>
-                    <label className="block text-xs font-medium text-ast-gray uppercase tracking-wider mb-1.5">{t('profileSkills')}</label>
+                    <label className="block text-xs font-medium text-ast-gray mb-1.5">{t('profileSkills')}</label>
                     <div className="relative">
                       <Tag size={15} className={`absolute ${isRTL ? 'right-3.5' : 'left-3.5'} top-1/2 -translate-y-1/2 text-ast-gray`} />
                       <input value={form.skills} onChange={handle('skills')} placeholder="React, Node.js, Figma…"
@@ -283,7 +283,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-ast-gray uppercase tracking-wider mb-1.5">{t('profileHourlyRate')}</label>
+                      <label className="block text-xs font-medium text-ast-gray mb-1.5">{t('profileHourlyRate')}</label>
                       <div className="relative">
                         <DollarSign size={15} className={`absolute ${isRTL ? 'right-3.5' : 'left-3.5'} top-1/2 -translate-y-1/2 text-ast-gray`} />
                         <input type="number" min="1" value={form.hourlyRate} onChange={handle('hourlyRate')} placeholder="e.g. 50"
@@ -291,7 +291,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-ast-gray uppercase tracking-wider mb-1.5">{t('profileLanguages')}</label>
+                      <label className="block text-xs font-medium text-ast-gray mb-1.5">{t('profileLanguages')}</label>
                       <input value={form.languages} onChange={handle('languages')} placeholder="English, Arabic, French"
                         className="w-full px-4 py-3 border border-black/15 rounded-xl text-sm outline-none focus:border-ast-primary focus:ring-2 focus:ring-ast-primary/20 transition-all" />
                     </div>

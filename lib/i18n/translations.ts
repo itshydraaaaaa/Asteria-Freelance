@@ -200,6 +200,12 @@ export interface TranslationDictionary {
 
   // Dashboard Overview
   dashWelcome: string
+  dashChartEmpty: string
+  cookieRegion: string
+  cookieText: string
+  cookiePolicy: string
+  cookieEssential: string
+  cookieAccept: string
   dashFreelancerWorkspace: string
   dashClientWorkspace: string
   dashFreelancerSubtitle: string
@@ -537,6 +543,12 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
 
     // Dashboard Overview
     dashWelcome: 'Welcome back',
+    cookieRegion: 'Cookie notice',
+    cookieText: 'We use essential cookies to keep you signed in and your escrow payments secure.',
+    cookiePolicy: 'Privacy policy',
+    cookieEssential: 'Essential only',
+    cookieAccept: 'Accept all',
+    dashChartEmpty: 'Nothing to chart yet. This fills in after your first completed order.',
     dashFreelancerWorkspace: 'Freelancer Workspace',
     dashClientWorkspace: 'Client Workspace',
     dashFreelancerSubtitle: 'Offer your custom services, manage incoming orders, and browse open client projects.',
@@ -873,6 +885,12 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
 
     // Dashboard Overview
     dashWelcome: 'Bon retour',
+    cookieRegion: 'Avis sur les cookies',
+    cookieText: 'Nous utilisons des cookies essentiels pour garder votre session ouverte et sécuriser vos paiements en séquestre.',
+    cookiePolicy: 'Politique de confidentialité',
+    cookieEssential: 'Essentiels seulement',
+    cookieAccept: 'Tout accepter',
+    dashChartEmpty: 'Rien à afficher pour l’instant. Le graphique se remplit après votre première commande terminée.',
     dashFreelancerWorkspace: 'Espace Freelance',
     dashClientWorkspace: 'Espace Client',
     dashFreelancerSubtitle: 'Gérez vos services, traitez les commandes entrantes et postulez aux projets ouverts.',
@@ -1209,6 +1227,12 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
 
     // Dashboard Overview
     dashWelcome: 'مرحبا بيك',
+    cookieRegion: 'الكوكيز',
+    cookieText: 'نستعملو كوكيز ضروريين باش تقعد كونيكتي وفلوسك في الإسكرو تبقى محمية.',
+    cookiePolicy: 'سياسة الخصوصية',
+    cookieEssential: 'الضروري برك',
+    cookieAccept: 'نقبل الكل',
+    dashChartEmpty: 'مازال ما ثماش أرقام. الرسم يتعبّى كيف تكمّل أول كوموند.',
     dashFreelancerWorkspace: 'مساحة الفريلانسر',
     dashClientWorkspace: 'مساحة صاحب البروجي',
     dashFreelancerSubtitle: 'حطّ خدماتك، تبّع الطلبات اللي جاتك، وشوف البروجيات متاع الشركات التونسية.',

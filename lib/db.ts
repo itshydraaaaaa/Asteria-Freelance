@@ -334,6 +334,12 @@ function getMemoryStore(): MemoryStore {
       createdAt: new Date('2025-01-15'),
     })
 
+    // Local development only: give the seeded demo users a login password so
+    // every role can be clicked through on localhost. Never active in production.
+    const devHash = process.env.DEV_SEED_PASSWORD_HASH
+    if (devHash && process.env.NODE_ENV !== 'production') {
+      for (const u of store.users.values()) (u as any).password_hash = devHash
+    }
     ;(globalThis as any).__AST_STORE__ = store
   }
   return (globalThis as any).__AST_STORE__

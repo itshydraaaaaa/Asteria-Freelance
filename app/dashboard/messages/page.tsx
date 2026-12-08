@@ -350,7 +350,7 @@ function MessagesContent() {
                               <DollarSign size={16} />
                             </div>
                             <div>
-                              <span className="text-[10px] font-bold text-ast-primary uppercase tracking-wider block">Custom Escrow Offer</span>
+                              <span className="text-[10px] font-bold text-ast-primary block">Custom Escrow Offer</span>
                               <h4 className="font-bold text-sm text-black">{msg.offerData.title}</h4>
                             </div>
                           </div>

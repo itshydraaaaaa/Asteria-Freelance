@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { GigCover } from '@/components/gigs/GigCover'
 import Link from 'next/link'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -158,19 +159,7 @@ export function GigBrowser({ initialGigs, categories }: { initialGigs: any[]; ca
                     <motion.div key={gig.id} variants={scaleIn}>
                       <Link href={`/gig/${gig.id}`} className="group block bg-white rounded-3xl border border-black/8 hover:border-ast-primary/40 hover:shadow-md transition-all overflow-hidden flex flex-col h-full">
                         <div className="h-40 bg-ast-surface overflow-hidden relative">
-                          {gig.image ? (
-                            <Image
-                              src={gig.image}
-                              alt={gig.title}
-                              fill
-                              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                              className="object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                          ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-ast-dark to-ast-primary flex items-center justify-center">
-                              <span className="font-mono text-white/80 text-xs tracking-widest uppercase font-bold">{gig.category}</span>
-                            </div>
-                          )}
+                          <GigCover src={gig.image} alt={gig.title} category={getCategoryName(gig.category)} />
                           <span className="absolute top-3 left-3 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
                             {getCategoryName(gig.category)}
                           </span>

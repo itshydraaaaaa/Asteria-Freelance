@@ -25,7 +25,7 @@ export function JobsOverviewClient({ jobs, allProposals }: Props) {
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
+              <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
                 {t('dashClientWorkspace')}
               </span>
             </div>
@@ -51,17 +51,17 @@ export function JobsOverviewClient({ jobs, allProposals }: Props) {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white rounded-2xl border border-black/8 p-5 shadow-sm">
-          <span className="text-xs text-ast-gray block uppercase font-medium">{t('dashPostedProjects')}</span>
+          <span className="text-xs text-ast-gray block font-medium">{t('dashPostedProjects')}</span>
           <span className="font-heading font-bold text-2xl text-black mt-1 block">{jobs.length}</span>
           <span className="text-[11px] text-ast-gray mt-1 block">{t('navJobs')}</span>
         </div>
         <div className="bg-white rounded-2xl border border-black/8 p-5 shadow-sm">
-          <span className="text-xs text-ast-gray block uppercase font-medium">{t('jobsApplications')}</span>
+          <span className="text-xs text-ast-gray block font-medium">{t('jobsApplications')}</span>
           <span className="font-heading font-bold text-2xl text-ast-primary mt-1 block">{totalProposalsCount}</span>
           <span className="text-[11px] text-emerald-700 font-semibold mt-1 block">{t('step2Badge')}</span>
         </div>
         <div className="bg-white rounded-2xl border border-black/8 p-5 shadow-sm">
-          <span className="text-xs text-ast-gray block uppercase font-medium">{t('featEscrowTitle')}</span>
+          <span className="text-xs text-ast-gray block font-medium">{t('featEscrowTitle')}</span>
           <span className="font-heading font-bold text-2xl text-emerald-700 mt-1 block">100% Escrow</span>
           <span className="text-[11px] text-ast-gray mt-1 block">{t('featLocalDesc')}</span>
         </div>
