@@ -210,7 +210,7 @@ export default function SettingsPage() {
                 : 'text-ast-gray hover:text-black hover:bg-ast-surface'
             }`}
           >
-            🇹🇳 العربية (تونس)
+            🇹🇳 تونسي (الدارجة)
           </button>
         </div>
       </div>
@@ -236,7 +236,7 @@ export default function SettingsPage() {
               >
                 <option value="English">🇬🇧 English</option>
                 <option value="French">🇫🇷 Français</option>
-                <option value="Arabic">🇹🇳 العربية (الدارجة التونسية)</option>
+                <option value="Arabic">🇹🇳 تونسي (الدارجة التونسية)</option>
               </select>
             </div>
 

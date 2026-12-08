@@ -105,7 +105,13 @@ export async function POST(req: NextRequest) {
 
     const formData = await req.formData()
     const file = formData.get('file') as File | null
-    const bucket = (formData.get('bucket') as string) || 'gigs'
+    const requestedBucket = (formData.get('bucket') as string) || 'gigs'
+    // Only these buckets exist; never let the client create new (public) buckets
+    const ALLOWED_BUCKETS = new Set(['gigs', 'avatars', 'kyc-documents', 'kyc'])
+    if (!ALLOWED_BUCKETS.has(requestedBucket)) {
+      return NextResponse.json({ error: 'Invalid upload target' }, { status: 400 })
+    }
+    const bucket = requestedBucket
 
     if (!file) {
       return NextResponse.json({ error: 'No file provided' }, { status: 400 })
