@@ -25,12 +25,18 @@ export interface AuthSession {
 /**
  * Creates a tamper-proof HMAC-signed session token.
  */
+function sessionSecret(): string | undefined {
+  // Prefer a dedicated secret (JWT_SECRET, 32+ random chars). The service-role
+  // key is accepted as a fallback so existing deployments keep working.
+  return process.env.JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY
+}
+
 export function signSessionToken(userId: string, role: string): string {
-  const secret = process.env.JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY
+  const secret = sessionSecret()
   if (!secret) {
     throw new Error('Authentication secret (JWT_SECRET or SUPABASE_SERVICE_ROLE_KEY) is not configured.')
   }
-  const payload = Buffer.from(JSON.stringify({ userId, role, exp: Date.now() + 1000 * 60 * 60 * 24 * 30 })).toString('base64url')
+  const payload = Buffer.from(JSON.stringify({ userId, role, exp: Date.now() + 1000 * 60 * 60 * 24 * 7 })).toString('base64url')
   const signature = crypto.createHmac('sha256', secret).update(payload).digest('base64url')
   return `${payload}.${signature}`
 }
@@ -39,7 +45,7 @@ export function signSessionToken(userId: string, role: string): string {
  * Verifies a tamper-proof HMAC-signed session token.
  */
 export function verifySessionToken(token: string): { userId: string; role: string } | null {
-  const secret = process.env.JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY
+  const secret = sessionSecret()
   if (!secret || !token || !token.includes('.')) return null
 
   const [payload, signature] = token.split('.')
@@ -111,7 +117,9 @@ export async function auth(): Promise<AuthSession | null> {
                 id: user.id,
                 email: user.email ?? '',
                 name: user.user_metadata?.full_name ?? user.user_metadata?.name ?? 'User',
-                role: user.user_metadata?.role ?? 'CLIENT',
+                // user_metadata is editable by the user themselves via
+                // supabase.auth.updateUser(), so it must never grant a role.
+                role: 'CLIENT',
                 image: user.user_metadata?.avatar_url ?? user.user_metadata?.image ?? null,
               },
             }

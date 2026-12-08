@@ -1,23 +1,37 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { z } from 'zod'
+import { auth } from '@/lib/auth'
+import { db } from '@/lib/db'
+import { requireOwnerOrAdmin } from '@/lib/authz'
+
+export const dynamic = 'force-dynamic'
+
+// Only these fields can be changed by the gig owner. rating, reviewCount,
+// featured, freelancerId and status are platform-controlled.
+const GigUpdateSchema = z
+  .object({
+    title: z.string().trim().min(5).max(120),
+    description: z.string().trim().min(20).max(5000),
+    category: z.string().trim().min(2).max(60),
+    price: z.coerce.number().positive().max(100000),
+    deliveryDays: z.coerce.number().int().min(1).max(365),
+    tags: z.union([
+      z.array(z.string().trim().max(30)).max(10),
+      z.string().max(400).transform((v) => v.split(',').map((t) => t.trim()).filter(Boolean).slice(0, 10)),
+    ]),
+    image: z.union([z.literal(''), z.string().trim().url().max(2048).refine((u) => u.startsWith('https://'), 'Image must be an https URL')]),
+  })
+  .partial()
 
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
   try {
-    const supabase = await createClient()
-    const { data: gig, error } = await supabase
-      .from('Gig')
-      .select('*, freelancer:User!freelancerId(name, bio, image)')
-      .eq('id', params.id)
-      .single()
+    const gig = await db.gig.findUnique({ where: { id: params.id } })
+    if (!gig) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
-    if (error || !gig) return NextResponse.json({ error: 'Not found' }, { status: 404 })
-
-    const formattedGig = {
-      ...gig,
-      freelancer: Array.isArray(gig.freelancer) ? gig.freelancer[0] : gig.freelancer
-    }
-
-    return NextResponse.json(formattedGig)
+    // never leak the freelancer's private columns (email, balance, hash…)
+    const f = Array.isArray(gig.freelancer) ? gig.freelancer[0] : gig.freelancer
+    const freelancer = f ? { id: f.id, name: f.name, bio: f.bio, image: f.image } : undefined
+    return NextResponse.json({ ...gig, freelancer })
   } catch {
     return NextResponse.json({ error: 'Failed to load gig' }, { status: 500 })
   }
@@ -25,39 +39,21 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
 
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
   try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-    // Verify ownership or Admin status securely
-    const { data: gig } = await supabase.from('Gig').select('freelancerId').eq('id', params.id).single()
+    const session = await auth()
+    const gig = await db.gig.findUnique({ where: { id: params.id } })
     if (!gig) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
-    const role = user.user_metadata?.role ?? 'CLIENT'
-    if (gig.freelancerId !== user.id && role !== 'ADMIN') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+    // role comes from the database, never from editable auth metadata
+    const denied = requireOwnerOrAdmin(session, gig.freelancerId)
+    if (denied) return denied
+
+    const parsed = GigUpdateSchema.safeParse(await req.json().catch(() => ({})))
+    if (!parsed.success) {
+      return NextResponse.json({ error: 'Invalid gig data', issues: parsed.error.flatten().fieldErrors }, { status: 400 })
     }
 
-    const body = await req.json()
-    const { title, description, category, price, deliveryDays, tags } = body
-
-    const updates: any = {}
-    if (title !== undefined) updates.title = title
-    if (description !== undefined) updates.description = description
-    if (category !== undefined) updates.category = category
-    if (price !== undefined) updates.price = parseFloat(price)
-    if (deliveryDays !== undefined) updates.deliveryDays = parseInt(deliveryDays, 10)
-    if (tags !== undefined) updates.tags = Array.isArray(tags) ? tags : tags.split(',').map((t: string) => t.trim()).filter(Boolean)
-
-    const { data: updated, error } = await supabase
-      .from('Gig')
-      .update(updates)
-      .eq('id', params.id)
-      .select()
-      .single()
-
-    if (error) throw error
-
+    const updated = await db.gig.update({ where: { id: params.id }, data: parsed.data })
+    if (!updated) return NextResponse.json({ error: 'Failed to update gig' }, { status: 500 })
     return NextResponse.json(updated)
   } catch (err) {
     console.error('PATCH /api/gigs/[id]:', err)
@@ -67,21 +63,14 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 
 export async function DELETE(_req: NextRequest, { params }: { params: { id: string } }) {
   try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
-    const { data: gig } = await supabase.from('Gig').select('freelancerId').eq('id', params.id).single()
+    const session = await auth()
+    const gig = await db.gig.findUnique({ where: { id: params.id } })
     if (!gig) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
-    const role = user.user_metadata?.role ?? 'CLIENT'
-    if (gig.freelancerId !== user.id && role !== 'ADMIN') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
-    }
+    const denied = requireOwnerOrAdmin(session, gig.freelancerId)
+    if (denied) return denied
 
-    const { error } = await supabase.from('Gig').delete().eq('id', params.id)
-    if (error) throw error
-
+    await db.gig.delete({ where: { id: params.id } })
     return NextResponse.json({ success: true })
   } catch (err) {
     console.error('DELETE /api/gigs/[id]:', err)

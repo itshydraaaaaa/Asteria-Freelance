@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { gigPackagePrice } from '@/lib/pricing'
 import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { debitWallet, getBalance } from '@/lib/ledger'
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const {
       gigId,
-      packageLabel = 'Standard',
+      packageLabel = 'Starter Package',
       amount,
       paymentMode = 'FULL_JOB',
       milestones,
@@ -39,9 +40,32 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'You cannot order your own gig' }, { status: 400 })
     }
 
-    const orderAmount = parseFloat(amount) || gig.price
-    if (orderAmount <= 0) {
-      return NextResponse.json({ error: 'Invalid order amount' }, { status: 400 })
+    // Price is computed on the server from the gig + chosen package.
+    // The client-sent `amount` is only used to detect a stale page.
+    const orderAmount = gigPackagePrice(Number(gig.price), String(packageLabel))
+    if (!orderAmount) {
+      return NextResponse.json({ error: 'Invalid package selected' }, { status: 400 })
+    }
+    if (amount !== undefined && Math.abs(Number(amount) - orderAmount) > 0.01) {
+      return NextResponse.json({ error: 'The price has changed. Please refresh the page and try again.' }, { status: 409 })
+    }
+
+    let milestonePlan: { title: string; amount: number }[] | null = null
+    if (paymentMode === 'MILESTONE') {
+      if (!Array.isArray(milestones) || milestones.length < 1 || milestones.length > 10) {
+        return NextResponse.json({ error: 'Provide between 1 and 10 milestones' }, { status: 400 })
+      }
+      milestonePlan = milestones.map((m: any, idx: number) => ({
+        title: String(m?.title || `Milestone ${idx + 1}`).slice(0, 120),
+        amount: Math.round(Number(m?.amount) * 100) / 100,
+      }))
+      if (milestonePlan.some((m) => !Number.isFinite(m.amount) || m.amount <= 0)) {
+        return NextResponse.json({ error: 'Every milestone needs a positive amount' }, { status: 400 })
+      }
+      const sum = milestonePlan.reduce((s, m) => s + m.amount, 0)
+      if (Math.abs(sum - orderAmount) > 1) {
+        return NextResponse.json({ error: `Milestones must add up to ${orderAmount} TND` }, { status: 400 })
+      }
     }
 
     // 0. Enforce strict KYC identity verification for ordering
@@ -92,26 +116,26 @@ export async function POST(req: NextRequest) {
         idempotencyKey: `order-fund-${order.id}`,
       })
     } catch (err: any) {
-      console.warn(`Debit wallet fallback: ${err.message}`)
-      const u = await db.user.findUnique({ where: { id: buyerId } })
-      if (u) {
-        await db.user.update({
-          where: { id: buyerId },
-          data: { walletBalance: Math.max(0, u.walletBalance - orderAmount) },
-        })
-      }
+      // Funding failed (e.g. a concurrent spend emptied the wallet): the order
+      // must not stay ACTIVE without money in escrow.
+      console.warn(`Escrow funding failed for order ${order.id}: ${err.message}`)
+      await db.order.update({ where: { id: order.id }, data: { status: 'CANCELLED' } }).catch(() => {})
+      return NextResponse.json(
+        { error: 'We could not move the funds into escrow. Please check your wallet balance and try again.' },
+        { status: 402 }
+      )
     }
 
     // 4. Create milestones if milestone payment mode was chosen
-    if (paymentMode === 'MILESTONE' && Array.isArray(milestones) && milestones.length > 0) {
+    if (milestonePlan) {
       await Promise.all(
-        milestones.map((m: any, idx: number) =>
+        milestonePlan.map((m, idx: number) =>
           db.milestone.create({
             data: {
               orderId: order.id,
-              title: m.title || `Milestone ${idx + 1}`,
-              amount: Number(m.amount) || Math.round(orderAmount / milestones.length),
-              percentage: Math.round(((Number(m.amount) || 0) / orderAmount) * 100),
+              title: m.title,
+              amount: m.amount,
+              percentage: Math.round((m.amount / orderAmount) * 100),
               status: idx === 0 ? 'FUNDED' : 'PENDING',
               position: idx + 1,
             },

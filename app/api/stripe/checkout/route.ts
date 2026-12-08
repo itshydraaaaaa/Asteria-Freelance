@@ -27,9 +27,16 @@ export async function POST(req: NextRequest) {
 
     let verifiedTndAmount: number
     if (orderId) {
-      const order = await db.order.findUnique({ where: { id: orderId } })
+      const order = await db.order.findUnique({ where: { id: String(orderId) } })
       if (!order) {
         return NextResponse.json({ error: 'Order not found' }, { status: 404 })
+      }
+      // Only the buyer can pay for an order, and only while it awaits funding
+      if (order.buyerId !== session!.user.id) {
+        return NextResponse.json({ error: 'Forbidden: only the buyer can fund this order' }, { status: 403 })
+      }
+      if (order.status !== 'PENDING') {
+        return NextResponse.json({ error: 'This order is already funded or closed' }, { status: 409 })
       }
       verifiedTndAmount = Number(order.amount)
       if (isNaN(verifiedTndAmount) || verifiedTndAmount <= 0) {
@@ -37,9 +44,9 @@ export async function POST(req: NextRequest) {
       }
     } else {
       // Wallet deposit flow where orderId is not applicable
-      const numericTndAmount = parseFloat(amount)
-      if (isNaN(numericTndAmount) || numericTndAmount <= 0) {
-        return NextResponse.json({ error: 'Valid amount is required' }, { status: 400 })
+      const numericTndAmount = Math.round(parseFloat(amount) * 100) / 100
+      if (!Number.isFinite(numericTndAmount) || numericTndAmount < 5 || numericTndAmount > 20000) {
+        return NextResponse.json({ error: 'Deposit must be between 5 and 20,000 TND' }, { status: 400 })
       }
       verifiedTndAmount = numericTndAmount
     }
@@ -54,7 +61,8 @@ export async function POST(req: NextRequest) {
     const chargeAmountUsd = currencyConfig === 'tnd' ? (verifiedTndAmount * currentFxRate) : verifiedTndAmount
     const unitAmountCents = Math.max(50, Math.round(chargeAmountUsd * 100)) // Stripe minimum 50 cents
 
-    const origin = req.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:5000'
+    // Never build redirect URLs from a request header (open redirect)
+    const origin = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:5000'
 
     const checkoutSession = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
@@ -63,7 +71,7 @@ export async function POST(req: NextRequest) {
           price_data: {
             currency: chargeCurrency,
             product_data: {
-              name: title,
+              name: String(title).slice(0, 120),
               description: currencyConfig === 'tnd'
                 ? `Asteria Escrow: ${verifiedTndAmount.toFixed(2)} TND (~$${chargeAmountUsd.toFixed(2)} USD at ${fxSource} rate ${currentFxRate}) for Order #${orderId || 'Direct'}`
                 : `Asteria Freelance Escrow Protection — Safe payment for order #${orderId || 'Direct'}`,
@@ -94,6 +102,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url: checkoutSession.url, sessionId: checkoutSession.id })
   } catch (err: any) {
     console.error('POST /api/stripe/checkout error:', err)
-    return NextResponse.json({ error: err?.message || 'Failed to create checkout session' }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to create checkout session' }, { status: 500 })
   }
 }

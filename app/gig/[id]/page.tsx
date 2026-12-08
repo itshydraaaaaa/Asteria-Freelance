@@ -1,4 +1,5 @@
 import { notFound }  from 'next/navigation'
+import { gigPackagePrice } from '@/lib/pricing'
 import Link          from 'next/link'
 import { Star, Clock, RefreshCw, Check, ChevronRight, Tag } from 'lucide-react'
 import { db } from '@/lib/db'
@@ -57,21 +58,21 @@ export default async function GigDetailPage({ params }: { params: { id: string }
   const packages = [
     {
       label: 'Starter Package',
-      price: Number(price),
+      price: gigPackagePrice(Number(price), 'Starter Package') ?? Number(price),
       deliveryDays: Number(deliveryDays),
       revisions: 1,
       features: ['Core Functional Delivery', 'Setup Documentation', '1 Revision Round'],
     },
     {
       label: 'Standard Package',
-      price: Math.round(Number(price) * 1.6),
+      price: gigPackagePrice(Number(price), 'Standard Package') ?? Number(price),
       deliveryDays: Math.min(Number(deliveryDays) + 2, 14),
       revisions: 3,
       features: ['Everything in Basic', 'Extended Scope & Assets', '3 Revision Rounds', '7-Day Post Support'],
     },
     {
       label: 'Complete Suite',
-      price: Math.round(Number(price) * 2.4),
+      price: gigPackagePrice(Number(price), 'Complete Suite') ?? Number(price),
       deliveryDays: Math.min(Number(deliveryDays) + 5, 21),
       revisions: 5,
       features: ['Full Turnkey Implementation', 'Source Files & Licences', 'Unlimited Revisions', '30-Day Escrow Warranty'],

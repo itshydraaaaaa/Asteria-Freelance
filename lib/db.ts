@@ -13,7 +13,7 @@ import { createClient as createServerSupabaseClient } from '@/lib/supabase/serve
 
 // ─── Supabase client helper ──────────────────────────────────────────────────
 export async function getDbClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://tvuktwtartbqmggndinu.supabase.co'
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || 'placeholder'
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder'
 
   if (process.env.NODE_ENV === 'test' || url.includes('placeholder') || anonKey === 'placeholder') {
@@ -339,6 +339,38 @@ function getMemoryStore(): MemoryStore {
   return (globalThis as any).__AST_STORE__
 }
 
+// ─── PRODUCTION GUARD FOR THE IN-MEMORY FALLBACK ─────────────────────────────
+// The seeded in-memory store is for local development and tests only. In
+// production a failed Supabase call must never be answered with fake seed data
+// (fake admins, fake balances) or "succeed" by writing to process memory.
+// Reads see an empty store (so lookups behave as "not found"); writes throw.
+class DisabledFallbackMap<K, V> extends Map<K, V> {
+  set(_k: K, _v: V): this {
+    throw new Error('[db] Database write failed; in-memory fallback is disabled in production')
+  }
+  delete(_k: K): boolean {
+    throw new Error('[db] Database delete failed; in-memory fallback is disabled in production')
+  }
+}
+
+function memoryFallbackAllowed(): boolean {
+  return process.env.NODE_ENV !== 'production' || process.env.ALLOW_MEMORY_DB === 'true'
+}
+
+let disabledStore: MemoryStore | null = null
+function fallbackStore(): MemoryStore {
+  if (memoryFallbackAllowed()) return getMemoryStore()
+  if (!disabledStore) {
+    const m = () => new DisabledFallbackMap<string, any>()
+    disabledStore = {
+      users: m(), gigs: m(), jobs: m(), proposals: m(), orders: m(), milestones: m(),
+      verifications: m(), reviews: m(), messages: m(), auditLogs: m(), reports: m(),
+      withdrawals: m(), notifications: m(),
+    } as MemoryStore
+  }
+  return disabledStore
+}
+
 // ─── UNIFIED DB ACCESS OBJECT (SUPABASE + RESILIENT MOCK REPOSITORY) ───────────
 export const db = {
   // ── USER ───────────────────────────────────────────────────────────────────
@@ -372,7 +404,7 @@ export const db = {
       } catch {}
 
       // Fallback
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.users.values())
       if (query?.where?.role) {
         const role = query.where.role
@@ -385,7 +417,7 @@ export const db = {
       return list.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
     },
 
-    findUnique: async ({ where }: { where: { id?: string; email?: string }; select?: any; include?: any }): Promise<UserRecord | null> => {
+    findUnique: async ({ where }: { where: { id?: string; email?: string }; select?: any; include?: any; withSecret?: boolean }): Promise<UserRecord | null> => {
       try {
         const supabase = await getDbClient()
         if (supabase) {
@@ -400,7 +432,7 @@ export const db = {
               name: data.name || 'User',
               email: data.email || '',
               role: data.role || 'CLIENT',
-              password: data.password,
+              password: data.password_hash || data.password,
               image: data.image || null,
               bio: data.bio || '',
               skills: Array.isArray(data.skills) ? data.skills : (data.skills ? data.skills.split(',') : []),
@@ -414,7 +446,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       if (where.id && store.users.has(where.id)) {
         return store.users.get(where.id)!
       }
@@ -441,7 +473,8 @@ export const db = {
         rating: 5.0,
         reviewCount: 0,
         createdAt: new Date(),
-        password: data.password,
+        // Only a bcrypt hash is ever stored (column "password_hash"); never plaintext.
+        password: (data as any).password_hash ?? data.password,
       }
 
       try {
@@ -459,7 +492,7 @@ export const db = {
               skills: payload.skills,
               walletBalance: payload.walletBalance,
               verifiedStatus: payload.verifiedStatus,
-              password: payload.password,
+              password_hash: payload.password,
             }, { onConflict: 'id' })
             .select('*')
             .single()
@@ -478,7 +511,7 @@ export const db = {
       } catch {}
 
       // In-memory update/create
-      const store = getMemoryStore()
+      const store = fallbackStore()
       store.users.set(payload.id, payload)
       return payload
     },
@@ -507,7 +540,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       const existing = store.users.get(where.id)
       if (!existing) return null
       const updated = {
@@ -526,7 +559,7 @@ export const db = {
           if (process.env.SUPABASE_SERVICE_ROLE_KEY && !process.env.SUPABASE_SERVICE_ROLE_KEY.includes('your-service-role-key-here')) {
             try {
               const adminAuth = createClient(
-                process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://tvuktwtartbqmggndinu.supabase.co',
+                process.env.NEXT_PUBLIC_SUPABASE_URL || 'placeholder',
                 process.env.SUPABASE_SERVICE_ROLE_KEY,
                 { auth: { autoRefreshToken: false, persistSession: false } }
               )
@@ -548,7 +581,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       const existed = store.users.has(where.id)
       store.users.delete(where.id)
       return existed
@@ -565,7 +598,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       if (query?.where?.role) {
         return Array.from(store.users.values()).filter(u => u.role === query.where.role).length
       }
@@ -587,7 +620,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.gigs.values())
       if (query?.where?.freelancerId) list = list.filter(g => g.freelancerId === query.where.freelancerId)
       if (query?.where?.category) list = list.filter(g => g.category === query.where.category)
@@ -624,7 +657,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.gigs.values())
       if (query?.where?.freelancerId) {
         const freelancerId = query.where.freelancerId
@@ -668,7 +701,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       return store.gigs.get(where.id) || null
     },
 
@@ -717,7 +750,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       const existing = store.gigs.get(where.id)
       if (!existing) return null
       const updated = { ...existing, ...data }
@@ -737,7 +770,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       const existing = store.gigs.get(where.id)
       store.gigs.delete(where.id)
       return existing || null
@@ -774,7 +807,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.jobs.values())
       if (query?.where?.status) {
         const st = query.where.status
@@ -816,7 +849,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       return store.jobs.get(where.id) || null
     },
 
@@ -887,7 +920,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       const existing = store.jobs.get(where.id)
       if (!existing) return null
       const updated = { ...existing, ...data }
@@ -923,7 +956,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.proposals.values())
       if (query?.where?.jobId) {
         const jId = query.where.jobId
@@ -967,7 +1000,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       return store.proposals.get(where.id) || null
     },
 
@@ -1031,7 +1064,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       const existing = store.proposals.get(where.id)
       if (!existing) return null
       const updated = { ...existing, ...data }
@@ -1075,7 +1108,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.orders.values())
       if (query?.where?.buyerId) {
         const bId = query.where.buyerId
@@ -1125,7 +1158,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       return store.orders.get(where.id) || null
     },
 
@@ -1189,7 +1222,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       const existing = store.orders.get(where.id)
       if (!existing) return null
       const updated = { ...existing, ...data }
@@ -1208,7 +1241,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       if (query?.where?.status) {
         const st = query.where.status
         return Array.from(store.orders.values()).filter(o => o.status === st).length
@@ -1241,7 +1274,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.milestones.values())
       if (query?.where?.orderId) {
         const oId = query.where.orderId
@@ -1270,7 +1303,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       return store.milestones.get(where.id) || null
     },
 
@@ -1351,7 +1384,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       const existing = store.milestones.get(where.id)
       if (!existing) return null
       const updated = { ...existing, ...data }
@@ -1392,7 +1425,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.verifications.values())
       if (query?.where?.status) {
         const st = query.where.status
@@ -1432,7 +1465,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       if (where.id && store.verifications.has(where.id)) return store.verifications.get(where.id)!
       if (where.userId) {
         for (const v of store.verifications.values()) {
@@ -1469,7 +1502,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       store.verifications.set(payload.id, payload)
       const user = store.users.get(payload.userId)
       if (user) {
@@ -1497,7 +1530,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let existing: VerificationRecord | null = null
       if (where.id) existing = store.verifications.get(where.id) || null
       else if (where.userId) {
@@ -1519,7 +1552,7 @@ export const db = {
   // ── REVIEW ──────────────────────────────────────────────────────────────────
   review: {
     findMany: async (query?: { where?: { gigId?: string; authorId?: string; freelancerId?: string } }): Promise<any[]> => {
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.reviews.values())
       if (query?.where?.gigId) {
         const gId = query.where.gigId
@@ -1580,7 +1613,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       return Array.from(store.auditLogs.values()).sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
     },
 
@@ -1637,7 +1670,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.reports.values())
       if (query?.where?.status) {
         list = list.filter(r => r.status === query.where.status)
@@ -1667,7 +1700,7 @@ export const db = {
         }
       } catch {}
 
-      return getMemoryStore().reports.get(where.id) || null
+      return fallbackStore().reports.get(where.id) || null
     },
 
     create: async ({ data }: { data: any }): Promise<any> => {
@@ -1746,7 +1779,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       const existing = store.reports.get(where.id)
       if (!existing) return null
       const updated = { ...existing, ...data }
@@ -1781,7 +1814,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.withdrawals.values())
       if (query?.where?.status) {
         list = list.filter(w => w.status === query.where.status)
@@ -1813,7 +1846,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       return store.withdrawals.get(where.id) || null
     },
 
@@ -1908,7 +1941,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       const existing = store.withdrawals.get(where.id)
       if (!existing) return null
       const updated = { ...existing, ...data }
@@ -1944,7 +1977,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.messages.values())
       if (query?.where?.userId) {
         const uId = query.where.userId
@@ -2050,7 +2083,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let list = Array.from(store.notifications.values())
       if (query?.where?.userId) {
         const uId = query.where.userId
@@ -2134,7 +2167,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       const existing = store.notifications.get(where.id)
       if (!existing) return null
       const updated = { ...existing, ...data }
@@ -2154,7 +2187,7 @@ export const db = {
             .select('id')
 
           if (!error && data) {
-            const store = getMemoryStore()
+            const store = fallbackStore()
             for (const n of store.notifications.values()) {
               if (n.userId === userId && !n.isRead) {
                 n.isRead = true
@@ -2165,7 +2198,7 @@ export const db = {
         }
       } catch {}
 
-      const store = getMemoryStore()
+      const store = fallbackStore()
       let count = 0
       for (const n of store.notifications.values()) {
         if (n.userId === userId && !n.isRead) {
@@ -2176,4 +2209,17 @@ export const db = {
       return count
     },
   },
+}
+
+// The password hash is only handed out when a caller explicitly asks for it
+// (the login action). Everything else — pages, API responses, client
+// components — gets a user object without it.
+{
+  const rawFindUnique = db.user.findUnique
+  db.user.findUnique = async (args) => {
+    const u = await rawFindUnique(args)
+    if (!u || args.withSecret) return u
+    const { password: _p, password_hash: _h, ...safe } = u as any
+    return safe as UserRecord
+  }
 }

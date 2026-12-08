@@ -1,6 +1,5 @@
 import { auth } from '@/lib/auth'
 import { db }   from '@/lib/db'
-import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { ProfileForm } from '@/components/dashboard/ProfileForm'
 
@@ -15,14 +14,10 @@ export default async function ProfilePage() {
   let dbUser: any = null
   try {
     dbUser = await db.user.findUnique({ where: { id: userId } })
-    if (!dbUser) {
-      const supabase = await createClient()
-      const { data } = await supabase
-        .from('User')
-        .select('*')
-        .eq('id', userId)
-        .single()
-      if (data) dbUser = data
+    if (dbUser) {
+      // the password hash must never reach a client component
+      const { password, password_hash, ...safe } = dbUser as any
+      dbUser = safe
     }
   } catch (error) {
     console.error("Failed to fetch user profile:", error)
