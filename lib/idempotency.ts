@@ -5,8 +5,10 @@
  */
 
 import { createClient } from '@supabase/supabase-js'
+import { createPgClient, hasPostgres } from '@/lib/pg/client'
 
 function getServiceClient() {
+  if (hasPostgres()) return createPgClient() as any
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co'
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder'
   return createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } })

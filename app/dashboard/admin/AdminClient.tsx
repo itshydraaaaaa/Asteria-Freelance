@@ -393,7 +393,7 @@ export function AdminClient({
               { label: 'Audit Events',    value: String(logs.length), sub: 'System audit logs', color: 'border-l-ast-dark' },
             ].map((s, i) => (
               <div key={i} className={`bg-white rounded-2xl border border-black/8 p-5 border-l-[4px] ${s.color}`}>
-                <p className="text-ast-gray text-xs uppercase tracking-wider mb-1">{s.label}</p>
+                <p className="text-ast-gray text-xs mb-1">{s.label}</p>
                 <p className="font-display text-3xl text-black">{s.value}</p>
                 <p className="text-ast-gray text-xs mt-1">{s.sub}</p>
               </div>
@@ -498,7 +498,7 @@ export function AdminClient({
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-black/8 text-left text-ast-gray text-xs uppercase tracking-wider bg-ast-surface/50">
+                <tr className="border-b border-black/8 text-left text-ast-gray text-xs bg-ast-surface/50">
                   <th className="px-5 py-3 font-semibold">Freelancer</th>
                   <th className="px-5 py-3 font-semibold">Amount (TND)</th>
                   <th className="px-5 py-3 font-semibold">Payout Method</th>
@@ -604,7 +604,7 @@ export function AdminClient({
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-black/8 text-left text-ast-gray text-xs uppercase tracking-wider bg-ast-surface/50">
+                <tr className="border-b border-black/8 text-left text-ast-gray text-xs bg-ast-surface/50">
                   <th className="px-5 py-3 font-medium">User / Legal Name</th>
                   <th className="px-5 py-3 font-medium">Country & Document</th>
                   <th className="px-5 py-3 font-medium">Submitted Photos</th>
@@ -711,7 +711,7 @@ export function AdminClient({
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-black/8 text-left text-ast-gray text-xs uppercase tracking-wider bg-ast-surface/50">
+                <tr className="border-b border-black/8 text-left text-ast-gray text-xs bg-ast-surface/50">
                   <th className="px-5 py-3 font-medium">User</th>
                   <th className="px-5 py-3 font-medium">Role</th>
                   <th className="px-5 py-3 font-medium">Wallet Balance (Solde)</th>
@@ -855,7 +855,7 @@ export function AdminClient({
               <div key={r.id} className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-ast-surface/40 transition-colors">
                 <div className="space-y-1 max-w-2xl">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase bg-red-100 text-red-700 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded">
                       {r.targetType}
                     </span>
                     <h3 className="font-bold text-black text-sm">{r.targetTitle}</h3>
@@ -1074,7 +1074,7 @@ export function AdminClient({
                     {caseDossier.dealLogs ? (
                       <div className="bg-ast-surface/50 rounded-2xl p-5 border border-black/8 space-y-3">
                         <div className="flex items-center justify-between border-b border-black/8 pb-2">
-                          <span className="text-xs font-bold uppercase tracking-wider text-ast-gray">Escrow Agreement</span>
+                          <span className="text-xs font-bold text-ast-gray">Escrow Agreement</span>
                           <span className="font-heading font-bold text-lg text-ast-primary">${caseDossier.dealLogs.amount}</span>
                         </div>
                         <div className="grid grid-cols-2 gap-3 text-xs">

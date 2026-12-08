@@ -43,7 +43,7 @@ export function AnalyticsOverviewClient({
     {
       label: t('analyticsTotalRevenue'),
       value: `${totalEarnings.toLocaleString()} TND`,
-      sub: t('featEscrowTitle'),
+      sub: '',
       Icon: DollarSign,
       color: 'text-emerald-600',
       bg: 'bg-emerald-50',
@@ -59,7 +59,7 @@ export function AnalyticsOverviewClient({
     {
       label: t('analyticsFulfillmentRate'),
       value: `${completionRate}%`,
-      sub: t('stepLabel'),
+      sub: '',
       Icon: TrendingUp,
       color: 'text-green-600',
       bg: 'bg-green-50',
@@ -67,7 +67,7 @@ export function AnalyticsOverviewClient({
     {
       label: t('analyticsActiveGigs'),
       value: String(gigsCount),
-      sub: t('catLiveServices'),
+      sub: '',
       Icon: BarChart2,
       color: 'text-ast-primary',
       bg: 'bg-ast-primary/10',
@@ -75,7 +75,7 @@ export function AnalyticsOverviewClient({
     {
       label: t('analyticsClientRating'),
       value: `${avgRating} ★`,
-      sub: `${reviewsCount} ${t('kycStatusApprovedTitle')}`,
+      sub: '',
       Icon: Star,
       color: 'text-yellow-600',
       bg: 'bg-yellow-50',
@@ -83,7 +83,7 @@ export function AnalyticsOverviewClient({
     {
       label: t('analyticsRepeatClients'),
       value: `${repeatClientsPct}%`,
-      sub: t('footerCompany'),
+      sub: '',
       Icon: Users,
       color: 'text-pink-600',
       bg: 'bg-pink-50',
@@ -92,7 +92,7 @@ export function AnalyticsOverviewClient({
     {
       label: t('analyticsEscrowSpent'),
       value: `${totalEarnings.toLocaleString()} TND`,
-      sub: t('featEscrowTitle'),
+      sub: '',
       Icon: DollarSign,
       color: 'text-emerald-600',
       bg: 'bg-emerald-50',
@@ -108,7 +108,7 @@ export function AnalyticsOverviewClient({
     {
       label: t('analyticsSuccessRate'),
       value: `${completionRate}%`,
-      sub: t('stepLabel'),
+      sub: '',
       Icon: TrendingUp,
       color: 'text-green-600',
       bg: 'bg-green-50',
@@ -116,7 +116,7 @@ export function AnalyticsOverviewClient({
     {
       label: t('analyticsPostedProjects'),
       value: String(jobsCount),
-      sub: t('navJobs'),
+      sub: '',
       Icon: BarChart2,
       color: 'text-ast-primary',
       bg: 'bg-ast-primary/10',
@@ -124,7 +124,7 @@ export function AnalyticsOverviewClient({
     {
       label: t('analyticsActiveContracts'),
       value: String(activeOrdersCount),
-      sub: t('ordersColStatus'),
+      sub: '',
       Icon: Star,
       color: 'text-yellow-600',
       bg: 'bg-yellow-50',
@@ -132,7 +132,7 @@ export function AnalyticsOverviewClient({
     {
       label: t('analyticsUniqueSellers'),
       value: String(uniqueClientsCount),
-      sub: t('freelancersHeaderTag'),
+      sub: '',
       Icon: Users,
       color: 'text-pink-600',
       bg: 'bg-pink-50',
@@ -153,26 +153,26 @@ export function AnalyticsOverviewClient({
               <Icon size={16} className={color} />
             </div>
             <p className="font-heading font-bold text-2xl text-black">{value}</p>
-            <p className="text-ast-gray text-xs uppercase tracking-wider mt-0.5 font-semibold">{label}</p>
-            <p className="text-ast-gray text-[11px] mt-1">{sub}</p>
+            <p className="text-ast-gray text-xs mt-0.5 font-semibold">{label}</p>
+            {sub ? <p className="text-ast-gray text-[11px] mt-1">{sub}</p> : null}
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <div className="bg-white rounded-3xl border border-black/8 p-6 shadow-sm">
-          <h3 className="font-semibold text-black mb-1">
-            {role === 'FREELANCER' ? t('dashMonthlyRevenue') : t('dashMonthlyEscrowSpend')}
-          </h3>
-          <p className="text-ast-gray text-xs mb-4">{t('analyticsRevenueFlow')}</p>
-          <DashboardChart data={earningsSeries} color="#11606e" label="TND" />
-        </div>
-
-        <div className="bg-white rounded-3xl border border-black/8 p-6 shadow-sm">
-          <h3 className="font-semibold text-black mb-1">{t('analyticsContractsVolume')}</h3>
-          <p className="text-ast-gray text-xs mb-4">{t('analyticsContractsDesc')}</p>
-          <DashboardChart data={ordersSeries} color="#13A4A4" label="Contracts" />
-        </div>
+        <DashboardChart
+          data={earningsSeries}
+          color="#11606E"
+          unit="TND"
+          label={role === 'FREELANCER' ? t('dashMonthlyRevenue') : t('dashMonthlyEscrowSpend')}
+          emptyText={t('dashChartEmpty')}
+        />
+        <DashboardChart
+          data={ordersSeries}
+          color="#13A4A4"
+          label={t('analyticsContractsVolume')}
+          emptyText={t('dashChartEmpty')}
+        />
       </div>
     </div>
   )

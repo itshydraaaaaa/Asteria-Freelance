@@ -14,6 +14,8 @@ export default async function DashboardPage() {
   }
   const userId = session.user.id
   const role = session.user.role ?? 'FREELANCER'
+  // Admins have their own control room; the client/freelancer overview is not theirs.
+  if (role === 'ADMIN') redirect('/dashboard/admin')
   const name = session.user.name ?? 'User'
 
   let orders: any[] = []

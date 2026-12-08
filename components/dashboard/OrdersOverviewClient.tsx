@@ -50,7 +50,7 @@ export function OrdersOverviewClient({ userId, orders }: Props) {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-black/8 text-left text-ast-gray text-xs uppercase tracking-wider bg-ast-surface/50">
+                <tr className="border-b border-black/8 text-left text-ast-gray text-xs bg-ast-surface/50">
                   <th className="px-4 py-3 font-medium">{t('ordersColGig')}</th>
                   <th className="px-4 py-3 font-medium">{t('ordersColRole')}</th>
                   <th className="px-4 py-3 font-medium">{t('ordersColEscrow')}</th>

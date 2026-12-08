@@ -33,32 +33,25 @@ function parseMetric(val: string) {
 }
 
 export function DashboardStats({ metrics }: { metrics: Metric[] }) {
+  // The first metric is the one that matters (money in or money out), so it
+  // gets the display face; the rest stay quiet and readable.
   return (
     <motion.div
       variants={stagger}
       initial="hidden"
       animate="visible"
-      className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-ast-muted bg-ast-muted xl:grid-cols-4"
     >
       {metrics.map((m, i) => {
         const { target, prefix, suffix } = parseMetric(m.value)
         return (
-          <motion.div
-            key={i}
-            variants={fadeUp}
-            whileHover="hover"
-            initial="rest"
-            animate="rest"
-            whileTap={{ scale: 0.995 }}
-            className="rounded-3xl border border-black/8 bg-white p-6 border-l-[3px] border-l-ast-primary shadow-sm"
-          >
-            <motion.div variants={microHover} className="transition-transform">
-              <p className="text-ast-gray text-xs uppercase tracking-wider mb-2">{m.label}</p>
-              <p className="font-heading font-bold text-2xl text-black text-anim-count">
-                <CountUp target={target} prefix={prefix} suffix={suffix} />
-              </p>
-              <p className="text-ast-gray text-xs mt-1">{m.sub}</p>
-            </motion.div>
+          <motion.div key={i} variants={fadeUp} className="bg-white p-5 sm:p-6">
+            <p className="text-[13px] font-medium text-ast-gray mb-2">{m.label}</p>
+            <p className={i === 0
+              ? 'font-display text-[2rem] leading-none text-ast-primary'
+              : 'font-heading text-2xl font-bold leading-none text-ast-ink'}>
+              <CountUp target={target} prefix={prefix} suffix={suffix} />
+            </p>
           </motion.div>
         )
       })}

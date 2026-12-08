@@ -8,11 +8,14 @@
 
 import 'server-only'
 import crypto from 'crypto'
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { createPgClient, hasPostgres } from '@/lib/pg/client'
 import { createClient as createServerSupabaseClient } from '@/lib/supabase/server'
 
 // ─── Supabase client helper ──────────────────────────────────────────────────
-export async function getDbClient() {
+export async function getDbClient(): Promise<SupabaseClient<any, 'public', any> | null> {
+  // Postgres (Neon) when DATABASE_URL is set; Supabase only as a legacy fallback.
+  if (hasPostgres()) return createPgClient() as unknown as SupabaseClient<any, 'public', any>
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || 'placeholder'
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder'
 
@@ -334,6 +337,12 @@ function getMemoryStore(): MemoryStore {
       createdAt: new Date('2025-01-15'),
     })
 
+    // Local development only: give the seeded demo users a login password so
+    // every role can be clicked through on localhost. Never active in production.
+    const devHash = process.env.DEV_SEED_PASSWORD_HASH
+    if (devHash && process.env.NODE_ENV !== 'production') {
+      for (const u of store.users.values()) (u as any).password_hash = devHash
+    }
     ;(globalThis as any).__AST_STORE__ = store
   }
   return (globalThis as any).__AST_STORE__

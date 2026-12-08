@@ -61,16 +61,11 @@ export function DashboardOverviewClient({
   return (
     <div className={`space-y-6 ${isRTL ? 'text-right' : 'text-left'}`} dir={dir}>
       {/* Role-Specific Header Banner */}
-      <div className="rounded-[28px] border border-black/8 bg-ast-dark bg-lattice-dark-overlay p-8 text-white shadow-sm">
+      <div className="relative overflow-hidden rounded-card bg-ast-dark bg-lattice-dark-overlay p-8 text-white">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-[11px] font-bold uppercase tracking-[0.35em] bg-white/15 px-3 py-1 rounded-full text-white/90">
-                {role === 'FREELANCER' ? t('dashFreelancerWorkspace') : t('dashClientWorkspace')}
-              </span>
-            </div>
             <h1 className="font-display text-3xl text-white">
-              {t('dashWelcome')}, {name}!
+              {t('dashWelcome')}, {name.split(' ')[0]}
             </h1>
             <p className="mt-2 max-w-xl text-sm text-white/85 leading-relaxed">
               {role === 'FREELANCER' 
@@ -84,13 +79,13 @@ export function DashboardOverviewClient({
               <>
                 <Link
                   href="/jobs"
-                  className="flex items-center gap-2 bg-white text-ast-dark px-5 py-2.5 rounded-full text-xs font-bold hover:bg-ast-surface transition-colors shadow-sm"
+                  className="btn btn-on-dark"
                 >
                   <Briefcase size={14} /> {t('dashBrowseOpenJobs')}
                 </Link>
                 <Link
                   href="/dashboard/gigs/new"
-                  className="flex items-center gap-2 border border-white/30 bg-white/10 text-white px-5 py-2.5 rounded-full text-xs font-bold hover:bg-white/20 transition-colors"
+                  className="btn btn-ghost-dark"
                 >
                   <Plus size={14} /> {t('dashPostNewGig')}
                 </Link>
@@ -99,13 +94,13 @@ export function DashboardOverviewClient({
               <>
                 <Link
                   href="/explore"
-                  className="flex items-center gap-2 bg-white text-ast-dark px-5 py-2.5 rounded-full text-xs font-bold hover:bg-ast-surface transition-colors shadow-sm"
+                  className="btn btn-on-dark"
                 >
                   <Star size={14} /> {t('dashExploreFreelancerGigs')}
                 </Link>
                 <Link
                   href="/post-job"
-                  className="flex items-center gap-2 border border-white/30 bg-white/10 text-white px-5 py-2.5 rounded-full text-xs font-bold hover:bg-white/20 transition-colors"
+                  className="btn btn-ghost-dark"
                 >
                   <Plus size={14} /> {t('dashPostProjectBrief')}
                 </Link>
@@ -117,20 +112,20 @@ export function DashboardOverviewClient({
 
       <DashboardStats metrics={metrics} />
 
-      <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-3xl border border-black/8 bg-white p-6 shadow-sm">
-          <h3 className="font-semibold text-black mb-1">
-            {role === 'FREELANCER' ? t('dashMonthlyRevenue') : t('dashMonthlyEscrowSpend')}
-          </h3>
-          <p className="text-ast-gray text-xs mb-4">{t('analyticsRevenueFlow')}</p>
-          <DashboardChart data={monthlyChartData} color="#11606e" label="Revenue (TND)" />
-        </div>
-
-        <div className="rounded-3xl border border-black/8 bg-white p-6 shadow-sm">
-          <h3 className="font-semibold text-black mb-1">{t('analyticsContractsVolume')}</h3>
-          <p className="text-ast-gray text-xs mb-4">{t('analyticsContractsDesc')}</p>
-          <DashboardChart data={monthlyVolumeData} color="#13A4A4" label="Orders" />
-        </div>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <DashboardChart
+          data={monthlyChartData}
+          color="#11606E"
+          unit="TND"
+          label={role === 'FREELANCER' ? t('dashMonthlyRevenue') : t('dashMonthlyEscrowSpend')}
+          emptyText={t('dashChartEmpty')}
+        />
+        <DashboardChart
+          data={monthlyVolumeData}
+          color="#13A4A4"
+          label={t('analyticsContractsVolume')}
+          emptyText={t('dashChartEmpty')}
+        />
       </div>
 
       {/* Client Posted Jobs Section */}
@@ -162,7 +157,7 @@ export function DashboardOverviewClient({
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-black/8 text-left text-ast-gray text-xs uppercase tracking-wider bg-ast-surface/50">
+                  <tr className="border-b border-black/8 text-left text-ast-gray text-xs bg-ast-surface/50">
                     <th className="px-4 py-3 font-medium">{t('dashColService')}</th>
                     <th className="px-4 py-3 font-medium">{t('filterCategories')}</th>
                     <th className="px-4 py-3 font-medium">{t('dashColAmount')}</th>
@@ -224,7 +219,7 @@ export function DashboardOverviewClient({
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-black/8 text-left text-ast-gray text-xs uppercase tracking-wider bg-ast-surface/50">
+                <tr className="border-b border-black/8 text-left text-ast-gray text-xs bg-ast-surface/50">
                   <th className="px-4 py-3 font-medium">{t('dashColOrderId')}</th>
                   <th className="px-4 py-3 font-medium">{t('dashColAmount')}</th>
                   <th className="px-4 py-3 font-medium">{t('gigsDeliveryDays')}</th>
@@ -300,7 +295,7 @@ export function DashboardOverviewClient({
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-black/8 text-left text-ast-gray text-xs uppercase tracking-wider bg-ast-surface/50">
+                <tr className="border-b border-black/8 text-left text-ast-gray text-xs bg-ast-surface/50">
                   <th className="px-4 py-3 font-medium">{t('dashColService')}</th>
                   <th className="px-4 py-3 font-medium">{t('dashColAmount')}</th>
                   <th className="px-4 py-3 font-medium">{t('dashColStatus')}</th>

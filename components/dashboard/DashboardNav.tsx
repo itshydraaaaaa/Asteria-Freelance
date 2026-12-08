@@ -80,7 +80,7 @@ export function DashboardNav({ name, email, role, initials, image, isMobileDrawe
     <aside className={asideClasses}>
       <div className="mb-8 px-2 flex items-center justify-between">
         <Link href="/" onClick={onClose} className="flex items-center" aria-label="Asteria Freelance home">
-          <AsteriaFreelanceLogo variant="navy" height={28} />
+          <AsteriaFreelanceLogo variant="navy" height={34} className="logo-reveal" />
         </Link>
         {isMobileDrawer && (
           <button onClick={onClose} className="p-1.5 rounded-full hover:bg-black/5 text-ast-gray hover:text-black">
@@ -135,7 +135,7 @@ export function DashboardNav({ name, email, role, initials, image, isMobileDrawe
         {extraNav.length > 0 && (
           <>
             <div className="pt-3 pb-1 px-3">
-              <p className="text-[10px] font-semibold text-ast-gray uppercase tracking-wider">
+              <p className="text-[10px] font-semibold text-ast-gray">
                 {role === 'FREELANCER' ? 'Freelancer Tools' : 'Client Tools'}
               </p>
             </div>
@@ -160,7 +160,7 @@ export function DashboardNav({ name, email, role, initials, image, isMobileDrawe
         {role === 'ADMIN' && (
           <>
             <div className="pt-3 pb-1 px-3">
-              <p className="text-[10px] font-semibold text-ast-gray uppercase tracking-wider">Administration</p>
+              <p className="text-[10px] font-semibold text-ast-gray">Administration</p>
             </div>
             <Link
               href="/dashboard/admin"

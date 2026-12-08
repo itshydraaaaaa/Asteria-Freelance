@@ -171,7 +171,7 @@ export function Navbar() {
 
           {/* Brand Logo */}
           <Link href="/" className="flex items-center shrink-0" aria-label="Asteria Freelance home">
-            <AsteriaFreelanceLogo variant="white" height={scrolled ? 36 : 42} priority />
+            <AsteriaFreelanceLogo variant="white" height={scrolled ? 36 : 42} priority className="logo-reveal" />
           </Link>
 
           {/* Desktop Nav Links */}

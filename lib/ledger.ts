@@ -10,9 +10,11 @@
 
 import 'server-only'
 import { createClient } from '@supabase/supabase-js'
+import { createPgClient, hasPostgres } from '@/lib/pg/client'
 import { db } from '@/lib/db'
 
 function getServiceClient() {
+  if (hasPostgres()) return createPgClient() as any
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   // Money movement must run with the service role: the wallet RPCs are not
   // executable by anon/authenticated (see migration 20261208000000).
