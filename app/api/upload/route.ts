@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { requireAuth } from '@/lib/authz'
 import { createClient } from '@supabase/supabase-js'
+import { createPgClient, hasPostgres, sql } from '@/lib/pg/client'
+import { put } from '@vercel/blob'
 import crypto from 'crypto'
 
 export const dynamic = 'force-dynamic'
@@ -89,6 +91,7 @@ function validateImageCleanliness(buffer: Buffer, mimeType: string): { valid: bo
 }
 
 function getServiceClient() {
+  if (hasPostgres()) return createPgClient() as any
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!url || !key) return null
@@ -134,11 +137,35 @@ export async function POST(req: NextRequest) {
     const safeFileName = `${userId}-${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${safeExtension}`
     const finalMimeType = `image/${safeExtension === 'jpg' ? 'jpeg' : safeExtension}`
 
-    // 1. Try uploading to Supabase Storage
+    const isPrivate = bucket === 'kyc-documents' || bucket === 'kyc'
+
+    // 1. Postgres + Vercel Blob deployment
+    if (hasPostgres()) {
+      if (isPrivate) {
+        // ID documents never leave the database; they are served only to the
+        // owner and to admins through /api/files/kyc/[id].
+        const rows = await sql()`
+          insert into "KycFile" ("ownerId", mime, bytes)
+          values (${userId}, ${finalMimeType}, ${buffer})
+          returning id`
+        const id = rows[0].id as string
+        return NextResponse.json({ url: `/api/files/kyc/${id}`, path: id, fileName: safeFileName, isPrivate: true }, { status: 200 })
+      }
+      if (process.env.BLOB_READ_WRITE_TOKEN) {
+        const blob = await put(`${bucket}/${safeFileName}`, buffer, {
+          access: 'public',
+          contentType: finalMimeType,
+          addRandomSuffix: false,
+          cacheControlMaxAge: 31536000,
+        })
+        return NextResponse.json({ url: blob.url, fileName: safeFileName }, { status: 200 })
+      }
+    }
+
+    // 2. Legacy: Supabase Storage
     try {
       const supabase = getServiceClient()
       if (supabase) {
-        const isPrivate = bucket === 'kyc-documents' || bucket === 'kyc'
         const targetBucket = isPrivate ? 'kyc-documents' : bucket
 
         // Ensure bucket exists
@@ -180,7 +207,7 @@ export async function POST(req: NextRequest) {
       console.warn('[upload] Supabase storage upload note:', storageErr)
     }
 
-    // 2. High-Fidelity Data URI Fallback
+    // 3. Data URI fallback (local development without storage)
     const base64Data = buffer.toString('base64')
     const dataUrl = `data:${finalMimeType};base64,${base64Data}`
 

@@ -2,18 +2,30 @@
   "preset": "ts-jest",
   "testEnvironment": "node",
   "moduleNameMapper": {
+    "^postgres$": "<rootDir>/__mocks__/postgres.js",
+    "^@vercel/blob$": "<rootDir>/__mocks__/vercel-blob.js",
     "^server-only$": "<rootDir>/__mocks__/server-only.js",
     "^@/(.*)$": "<rootDir>/$1"
   },
   "transform": {
-    "^.+\\.tsx?$": ["ts-jest", {
-      "tsconfig": {
-        "jsx": "react-jsx",
-        "rootDir": ".",
-        "paths": { "@/*": ["./*"] }
+    "^.+\\.tsx?$": [
+      "ts-jest",
+      {
+        "tsconfig": {
+          "jsx": "react-jsx",
+          "rootDir": ".",
+          "paths": {
+            "@/*": [
+              "./*"
+            ]
+          }
+        }
       }
-    }]
+    ]
   },
-  "testMatch": ["**/__tests__/**/*.test.ts", "**/__tests__/**/*.test.tsx"],
+  "testMatch": [
+    "**/__tests__/**/*.test.ts",
+    "**/__tests__/**/*.test.tsx"
+  ],
   "testTimeout": 25000
 }

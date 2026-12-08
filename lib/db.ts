@@ -8,11 +8,14 @@
 
 import 'server-only'
 import crypto from 'crypto'
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { createPgClient, hasPostgres } from '@/lib/pg/client'
 import { createClient as createServerSupabaseClient } from '@/lib/supabase/server'
 
 // ─── Supabase client helper ──────────────────────────────────────────────────
-export async function getDbClient() {
+export async function getDbClient(): Promise<SupabaseClient<any, 'public', any> | null> {
+  // Postgres (Neon) when DATABASE_URL is set; Supabase only as a legacy fallback.
+  if (hasPostgres()) return createPgClient() as unknown as SupabaseClient<any, 'public', any>
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || 'placeholder'
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder'
 
