@@ -1,4 +1,5 @@
 'use client'
+import { AsteriaFreelanceLogo } from '@/components/brand/AsteriaLogo'
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -37,7 +38,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-ast-dark flex items-center justify-center px-4 pt-28 pb-16 relative">
+    <div className="min-h-screen bg-lattice-dark flex items-center justify-center px-4 pt-28 pb-16 relative">
       {/* Top Language Switcher */}
       <div className="absolute top-6 right-6 z-20">
         <LanguageSwitcher theme="dark" compact={false} />
@@ -56,20 +57,10 @@ export default function RegisterPage() {
       >
         {/* Header */}
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6 group">
-            <div className="relative">
-              <div className="absolute inset-0 bg-ast-light/30 blur-md rounded-full group-hover:bg-ast-light/50 transition-all duration-500" />
-              <img
-                src="/logo.png"
-                alt="Asteria Logo"
-                className="relative w-9 h-9 object-contain drop-shadow-[0_0_12px_rgba(96,200,212,0.6)] group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-            <span className="font-heading font-bold text-xl text-white tracking-wide">
-              A<span className="text-white/70">STERIA</span>
-            </span>
+          <Link href="/" className="inline-flex mb-8" aria-label="Asteria Freelance home">
+            <AsteriaFreelanceLogo variant="white" height={48} priority />
           </Link>
-          <h1 className="font-heading font-bold text-3xl text-white">{t('authCreateAccountTitle')}</h1>
+          <h1 className="font-display text-3xl text-white">{t('authCreateAccountTitle')}</h1>
           <p className="text-white/50 text-sm mt-2">{t('authCreateAccountSubtitle')}</p>
         </div>
 

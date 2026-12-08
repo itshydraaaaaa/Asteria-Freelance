@@ -23,7 +23,7 @@ export function OrdersOverviewClient({ userId, orders }: Props) {
     <div className={`space-y-6 ${isRTL ? 'text-right' : 'text-left'}`} dir={dir}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading font-bold text-3xl text-black">{t('ordersTitle')}</h1>
+          <h1 className="font-display text-3xl text-black">{t('ordersTitle')}</h1>
           <p className="text-ast-gray text-xs mt-1">{t('ordersSubtitle')}</p>
         </div>
         <Link

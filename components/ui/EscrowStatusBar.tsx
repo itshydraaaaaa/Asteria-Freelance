@@ -33,9 +33,9 @@ const STATUS_CONFIG: Record<OrderStatus, {
     Icon:      Lock,
     label:     'Funds in Escrow',
     sublabel:  'Payment is held securely until you approve the work',
-    bg:        'bg-[#0a3a40]/5',
+    bg:        'bg-[#0B4A55]/5',
     border:    'border-[#11606e]/20',
-    text:      'text-[#0a3a40]',
+    text:      'text-[#0B4A55]',
     iconColor: 'text-[#11606e]',
   },
   PENDING: {

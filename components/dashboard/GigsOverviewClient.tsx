@@ -16,7 +16,7 @@ export function GigsOverviewClient({ gigs }: Props) {
     <div className={`space-y-6 ${isRTL ? 'text-right' : 'text-left'}`} dir={dir}>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-heading font-bold text-3xl text-black">{t('gigsTitle')}</h1>
+          <h1 className="font-display text-3xl text-black">{t('gigsTitle')}</h1>
           <p className="text-ast-gray text-xs mt-1">{gigs.length} {t('gigsSubtitle')}</p>
         </div>
         <Link

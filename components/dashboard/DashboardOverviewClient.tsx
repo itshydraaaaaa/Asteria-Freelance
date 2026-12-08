@@ -61,7 +61,7 @@ export function DashboardOverviewClient({
   return (
     <div className={`space-y-6 ${isRTL ? 'text-right' : 'text-left'}`} dir={dir}>
       {/* Role-Specific Header Banner */}
-      <div className="rounded-[28px] border border-black/8 bg-gradient-to-br from-[#0a3a40] via-[#11606e] to-[#60c8d4] p-8 text-white shadow-sm">
+      <div className="rounded-[28px] border border-black/8 bg-ast-dark bg-lattice-dark-overlay p-8 text-white shadow-sm">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-2 mb-2">
@@ -69,7 +69,7 @@ export function DashboardOverviewClient({
                 {role === 'FREELANCER' ? t('dashFreelancerWorkspace') : t('dashClientWorkspace')}
               </span>
             </div>
-            <h1 className="font-heading text-3xl font-bold text-white">
+            <h1 className="font-display text-3xl text-white">
               {t('dashWelcome')}, {name}!
             </h1>
             <p className="mt-2 max-w-xl text-sm text-white/85 leading-relaxed">
@@ -129,7 +129,7 @@ export function DashboardOverviewClient({
         <div className="rounded-3xl border border-black/8 bg-white p-6 shadow-sm">
           <h3 className="font-semibold text-black mb-1">{t('analyticsContractsVolume')}</h3>
           <p className="text-ast-gray text-xs mb-4">{t('analyticsContractsDesc')}</p>
-          <DashboardChart data={monthlyVolumeData} color="#4CB4E7" label="Orders" />
+          <DashboardChart data={monthlyVolumeData} color="#13A4A4" label="Orders" />
         </div>
       </div>
 

@@ -62,7 +62,7 @@ export default async function JobDetailPage({ params }: { params: { id: string }
                 <span className="inline-block text-xs font-semibold text-ast-primary bg-ast-muted rounded-full px-3 py-1 mb-3">
                   {job.category}
                 </span>
-                <h1 className="font-heading font-bold text-3xl text-black mb-4 leading-tight">{job.title}</h1>
+                <h1 className="font-display text-3xl text-black mb-4 leading-tight">{job.title}</h1>
 
                 <div className="flex flex-wrap gap-4 text-xs text-ast-gray">
                   <span className="flex items-center gap-1.5 font-bold text-emerald-700">
@@ -129,7 +129,7 @@ export default async function JobDetailPage({ params }: { params: { id: string }
             <div className="bg-white rounded-3xl border border-black/8 p-6 sticky top-24 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="font-heading font-bold text-3xl text-ast-primary">{job.budget} TND</span>
+                  <span className="font-display text-3xl text-ast-primary">{job.budget} TND</span>
                   <p className="text-ast-gray text-[10px]">Maximum Escrow Budget</p>
                 </div>
                 <span className={`text-[10px] font-bold rounded-full px-3 py-1 ${

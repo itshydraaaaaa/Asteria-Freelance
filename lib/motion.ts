@@ -32,7 +32,7 @@ export const scaleIn: Variants = {
 
 export const microHover: Variants = {
   rest: { scale: 1, y: 0, boxShadow: '0px 0px 0px rgba(0,0,0,0)' },
-  hover: { scale: 1.02, y: -4, boxShadow: '0px 10px 20px rgba(10,58,64,0.06)', transition: { duration: 0.14 } },
+  hover: { scale: 1.02, y: -4, boxShadow: '0px 10px 20px rgba(11,74,85,0.06)', transition: { duration: 0.14 } },
 }
 
 export const popIn: Variants = {

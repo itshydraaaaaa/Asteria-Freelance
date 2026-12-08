@@ -8,7 +8,7 @@ const ICONS: Record<Variant, React.ReactNode> = {
       <rect x="18" y="12" width="44" height="56" rx="5" stroke="#11606e" strokeWidth="2" fill="rgba(17,96,110,0.12)" />
       <line x1="28" y1="28" x2="52" y2="28" stroke="#60c8d4" strokeWidth="2.5" strokeLinecap="round" />
       <line x1="28" y1="38" x2="52" y2="38" stroke="#60c8d4" strokeWidth="2.5" strokeLinecap="round" />
-      <line x1="28" y1="48" x2="42" y2="48" stroke="#4CB4E7" strokeWidth="2.5" strokeLinecap="round" />
+      <line x1="28" y1="48" x2="42" y2="48" stroke="#13A4A4" strokeWidth="2.5" strokeLinecap="round" />
       <circle cx="58" cy="58" r="10" fill="#11606e" />
       <path d="M54 58 L57 61 L62 55" stroke="#60c8d4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
@@ -27,7 +27,7 @@ const ICONS: Record<Variant, React.ReactNode> = {
   ),
   deliver: (
     <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-      <polygon points="40,8 68,42 56,42 56,72 24,72 24,42 12,42" stroke="#4CB4E7" strokeWidth="2" fill="rgba(76,180,231,0.08)" strokeLinejoin="round" />
+      <polygon points="40,8 68,42 56,42 56,72 24,72 24,42 12,42" stroke="#13A4A4" strokeWidth="2" fill="rgba(19,164,164,0.08)" strokeLinejoin="round" />
       <polyline points="30,52 38,60 54,44" stroke="#60c8d4" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),

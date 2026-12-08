@@ -103,7 +103,7 @@ export default async function GigDetailPage({ params }: { params: { id: string }
                 <span className="inline-block text-xs font-semibold text-ast-primary bg-ast-muted rounded-full px-3 py-1 mb-3">
                   {category}
                 </span>
-                <h1 className="font-heading font-bold text-3xl text-black leading-tight mb-4">{title}</h1>
+                <h1 className="font-display text-3xl text-black leading-tight mb-4">{title}</h1>
                 <div className="flex flex-wrap items-center gap-4 text-xs text-ast-gray">
                   <span className="flex items-center gap-1.5"><Clock size={14} className="text-ast-primary" /> {deliveryDays}-day delivery</span>
                   <span className="flex items-center gap-1.5"><RefreshCw size={14} className="text-ast-primary" /> 3 revisions</span>

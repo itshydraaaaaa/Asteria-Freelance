@@ -202,7 +202,7 @@ export default function NewGigPage() {
   return (
     <div className="max-w-2xl mx-auto">
       <div className="mb-8">
-        <h1 className="font-heading font-bold text-3xl text-black mb-1">Create a New Gig</h1>
+        <h1 className="font-display text-3xl text-black mb-1">Create a New Gig</h1>
         <p className="text-ast-gray text-xs">List your freelance service with escrow milestones in Tunisian Dinar (TND).</p>
       </div>
 

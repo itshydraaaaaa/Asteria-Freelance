@@ -343,7 +343,7 @@ export function AdminClient({
             <ShieldCheck size={24} />
           </div>
           <div>
-            <h1 className="font-heading font-bold text-3xl text-black">Master Admin Command</h1>
+            <h1 className="font-display text-3xl text-black">Master Admin Command</h1>
             <p className="text-ast-gray text-xs">Manage users, account balances (solde), KYC identity approvals, payouts & dispute reports</p>
           </div>
         </div>
@@ -394,7 +394,7 @@ export function AdminClient({
             ].map((s, i) => (
               <div key={i} className={`bg-white rounded-2xl border border-black/8 p-5 border-l-[4px] ${s.color}`}>
                 <p className="text-ast-gray text-xs uppercase tracking-wider mb-1">{s.label}</p>
-                <p className="font-heading font-bold text-3xl text-black">{s.value}</p>
+                <p className="font-display text-3xl text-black">{s.value}</p>
                 <p className="text-ast-gray text-xs mt-1">{s.sub}</p>
               </div>
             ))}

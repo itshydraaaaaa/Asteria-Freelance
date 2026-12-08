@@ -147,7 +147,7 @@ export function GigOrderCheckoutClient({ gig, freelancer, packages }: Props) {
 
         <div className="p-6 space-y-5">
           <div className="flex items-baseline justify-between">
-            <span className="font-heading font-bold text-3xl text-black">{selectedPkg.price} TND</span>
+            <span className="font-display text-3xl text-black">{selectedPkg.price} TND</span>
             <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg border border-emerald-200">
               Escrow Protected
             </span>

@@ -18,7 +18,7 @@ export default function PrivacyPage() {
               Security & Compliance
             </span>
           </div>
-          <h1 className="font-heading font-extrabold text-4xl lg:text-6xl text-white tracking-tight leading-tight mb-6">
+          <h1 className="font-display text-4xl lg:text-6xl text-white tracking-tight leading-tight mb-6">
             Privacy Policy
           </h1>
           <p className="text-white/70 text-lg leading-relaxed max-w-2xl mx-auto font-body">

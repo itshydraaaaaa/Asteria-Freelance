@@ -173,7 +173,7 @@ export default function SettingsPage() {
     <div className={`space-y-6 ${isRTL ? 'text-right' : 'text-left'}`} dir={dir}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/8 pb-5">
         <div>
-          <h1 className="font-heading font-bold text-3xl text-black mb-1">{t('settingsTitle')}</h1>
+          <h1 className="font-display text-3xl text-black mb-1">{t('settingsTitle')}</h1>
           <p className="text-xs text-ast-gray">{t('settingsSubtitle')}</p>
         </div>
 

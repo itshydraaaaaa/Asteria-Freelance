@@ -25,7 +25,7 @@ export default async function GigEditPage({ params }: { params: { id: string } }
   return (
     <div className="max-w-2xl">
       <div className="mb-8">
-        <h1 className="font-heading font-bold text-3xl text-black mb-1">Edit Gig</h1>
+        <h1 className="font-display text-3xl text-black mb-1">Edit Gig</h1>
         <p className="text-ast-gray text-sm">Update your service listing.</p>
       </div>
       <GigEditForm gig={gig} />

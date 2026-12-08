@@ -57,7 +57,7 @@ export default async function OrderWorkspacePage({ params }: { params: { id: str
               ← Back to My Orders
             </Link>
           </div>
-          <h1 className="font-heading font-bold text-3xl text-black">Order Workspace #{currentOrder.id.slice(0, 8)}</h1>
+          <h1 className="font-display text-3xl text-black">Order Workspace #{currentOrder.id.slice(0, 8)}</h1>
           <p className="text-ast-gray text-xs mt-1">
             Escrow Agreement between <strong>{currentOrder.buyer?.name}</strong> and <strong>{currentOrder.seller?.name}</strong>
           </p>

@@ -4,12 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import gsap from 'gsap'
-import { Search, Sparkles, ShieldCheck, ArrowRight } from 'lucide-react'
-import { Tilt3DCard } from '@/components/ui/Tilt3DCard'
+import Image from 'next/image'
+import { Search, ShieldCheck, BadgeCheck, MapPin, Wallet, ArrowRight } from 'lucide-react'
 import { useLanguage } from '@/components/providers/LanguageContext'
-
-import HeroCanvas from '@/components/3d/HeroCanvas'
-import LogoModel from '@/components/3d/LogoModel'
 
 function formatCompact(v: number) {
   if (v >= 1000000) return (v / 1000000).toFixed(1) + 'M'
@@ -62,8 +59,9 @@ export function HeroSection() {
         if (validEls.length > 0) {
           gsap.fromTo(
             validEls,
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out' }
+            // Asteria reveal: words rise from a soft blur, 80 ms apart, ease (0.22, 1, 0.36, 1)
+            { y: 24, opacity: 0, filter: 'blur(8px)' },
+            { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.08, ease: 'expo.out' }
           )
         }
       })
@@ -93,35 +91,26 @@ export function HeroSection() {
   const WORDS = [t('heroHeading1'), t('heroHeading2'), t('heroHeading3')]
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-ast-dark">
-      {/* 3D Canvas Background */}
-      <div className="absolute inset-0 z-0">
-        <HeroCanvas />
-      </div>
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-lattice-dark text-ast-ivory">
+      {/* soft vignette so the lattice reads as texture, not noise */}
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_30%_40%,rgba(11,15,20,0.2)_0%,rgba(11,15,20,0.92)_75%)] pointer-events-none" />
 
-      {/* Subtle Ambient Radial Glow Overlays */}
-      <div className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(10,58,64,0.65)_100%)] pointer-events-none" />
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-ast-light/10 rounded-full blur-[140px] pointer-events-none" style={{ animation: 'pulseOpacity 3s ease-in-out infinite', willChange: 'opacity' }} />
-      <div className="absolute bottom-10 right-1/4 w-[400px] h-[400px] bg-ast-primary/15 rounded-full blur-[120px] pointer-events-none" />
+      {/* frame marks + slate, as on every Asteria frame */}
+      <div className="absolute inset-6 lg:inset-10 z-10 pointer-events-none text-ast-ivory frame-marks" />
+      <div className="absolute top-[5.5rem] right-8 lg:right-14 z-10 slate text-ast-ivory/40 hidden md:block">AF · 01 / Marketplace</div>
 
-      {/* Main Content Area */}
-      <div className="relative z-20 max-w-7xl mx-auto px-6 lg:px-12 w-full flex flex-col lg:flex-row items-center justify-between gap-12 py-28 lg:py-36">
-        
-        {/* Left Column Text & Controls */}
+      <div className="relative z-20 max-w-7xl mx-auto px-6 lg:px-12 w-full flex flex-col lg:flex-row items-center justify-between gap-14 py-28 lg:py-36">
+
+        {/* Left column */}
         <div className="flex-1 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md mb-8">
-            <Sparkles size={14} className="text-ast-light animate-pulse" />
-            <span className="font-mono text-ast-light text-[11px] tracking-[0.2em] uppercase font-semibold">
-              {t('heroBadge')}
-            </span>
-          </div>
+          <p className="slate text-ast-aqua mb-8">{t('heroBadge')}</p>
 
-          <h1 className="font-heading font-extrabold text-5xl lg:text-7xl text-white tracking-tight leading-[1.05] uppercase mb-8">
+          <h1 className="font-display text-[3.4rem] sm:text-7xl lg:text-[5.6rem] text-ast-ivory mb-8">
             {WORDS.map((word, i) => (
-              <span key={i} className="block overflow-hidden">
+              <span key={i} className="block overflow-hidden pb-1">
                 <span
                   ref={el => { if (el) wordsRef.current[i] = el }}
-                  className={`block ${i === 1 ? 'text-transparent bg-clip-text bg-gradient-to-r from-ast-light via-sky-300 to-white' : ''}`}
+                  className={`block ${i === 2 ? 'text-ast-aqua' : ''}`}
                 >
                   {word}
                 </span>
@@ -129,37 +118,37 @@ export function HeroSection() {
             ))}
           </h1>
 
-          <p className="text-white/75 text-lg leading-relaxed mb-8 max-w-xl font-body">
+          <p className="text-ast-ivory/70 text-lg leading-relaxed mb-9 max-w-xl">
             {t('heroSubtitle')}
           </p>
 
-          {/* Interactive Floating Search Bar */}
+          {/* Search */}
           <div className="relative mb-8 max-w-lg">
-            <div className="relative flex items-center bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-2 shadow-2xl focus-within:border-ast-light transition-all">
-              <Search size={20} className="text-white/50 ml-3 mr-2" />
+            <div className="relative flex items-center bg-ast-ivory rounded-control p-1.5 focus-within:ring-2 focus-within:ring-ast-light transition-all">
+              <Search size={18} className="text-ast-faint ml-3 mr-1" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder={t('heroSearchPlaceholder')}
-                className="w-full bg-transparent text-white placeholder-white/40 text-sm outline-none px-2 py-2 font-body"
+                aria-label={t('heroSearchPlaceholder')}
+                className="w-full bg-transparent text-ast-ink placeholder-ast-faint text-sm outline-none px-2 py-2.5"
               />
               <Link
                 href={`/explore${searchQuery ? `?query=${encodeURIComponent(searchQuery)}` : ''}`}
-                className="bg-ast-light text-ast-dark px-6 py-3 rounded-xl font-semibold text-xs flex items-center gap-2 hover:bg-white transition-all shadow-md shrink-0"
+                className="bg-ast-primary text-white px-5 py-3 rounded-[8px] font-semibold text-sm flex items-center gap-2 hover:bg-ast-dark transition-colors shrink-0"
               >
                 {t('heroSearchBtn')} <ArrowRight size={14} />
               </Link>
             </div>
 
-            {/* Quick Tags */}
-            <div className="flex items-center gap-2 mt-3 text-xs text-white/60">
-              <span className="font-semibold text-white/80">{t('heroTrending')}</span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-xs text-ast-ivory/55">
+              <span className="text-ast-ivory/75">{t('heroTrending')}</span>
               {['Next.js 14', 'Figma UI', 'Python AI', 'Mobile App'].map((tag, idx) => (
                 <Link
                   key={idx}
                   href={`/explore?category=${encodeURIComponent(tag)}`}
-                  className="hover:text-ast-light transition-colors underline underline-offset-2"
+                  className="hover:text-ast-aqua transition-colors underline underline-offset-4 decoration-ast-ivory/25"
                 >
                   {tag}
                 </Link>
@@ -167,71 +156,80 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Action CTA Buttons */}
-          <div className="flex flex-wrap gap-4 mb-12">
+          {/* CTAs */}
+          <div className="flex flex-wrap gap-3 mb-12">
             <Link
               href="/explore"
-              className="font-bold bg-ast-light text-ast-dark rounded-2xl px-8 py-4 shadow-xl shadow-ast-light/10 transition-transform hover:-translate-y-1 hover:bg-white flex items-center gap-2"
+              className="font-semibold bg-ast-aqua text-ast-navy rounded-control px-7 py-3.5 transition-colors hover:bg-ast-ivory flex items-center gap-2"
             >
               {t('heroExploreServices')} <ArrowRight size={16} />
             </Link>
             <Link
               href="/post-job"
-              className="font-semibold border border-white/20 bg-white/10 text-white rounded-2xl px-8 py-4 backdrop-blur-md transition-transform hover:-translate-y-1 hover:bg-white/20"
+              className="font-semibold border border-ast-ivory/30 text-ast-ivory rounded-control px-7 py-3.5 transition-colors hover:border-ast-ivory hover:bg-ast-ivory/5"
             >
               {t('heroPostProject')}
             </Link>
           </div>
 
-          {/* Feature Badges */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Promises */}
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 border-t border-ast-ivory/15 pt-7">
             {[
-              {
-                title: t('featEscrowTitle'),
-                desc: t('featEscrowDesc'),
-                icon: ShieldCheck,
-              },
-              {
-                title: t('featKycTitle'),
-                desc: t('featKycDesc'),
-                icon: Sparkles,
-              },
-              {
-                title: t('featLocalTitle'),
-                desc: t('featLocalDesc'),
-                icon: ArrowRight,
-              },
-              {
-                title: t('featTunisiaTitle'),
-                desc: t('featTunisiaDesc'),
-                icon: Sparkles,
-              },
+              { title: t('featEscrowTitle'),  desc: t('featEscrowDesc'),  icon: ShieldCheck },
+              { title: t('featKycTitle'),     desc: t('featKycDesc'),     icon: BadgeCheck },
+              { title: t('featLocalTitle'),   desc: t('featLocalDesc'),   icon: Wallet },
+              { title: t('featTunisiaTitle'), desc: t('featTunisiaDesc'), icon: MapPin },
             ].map((feat, i) => (
-              <Tilt3DCard key={i} className="rounded-2xl border border-white/12 bg-white/8 p-4 backdrop-blur-md shadow-lg hover:border-ast-light/40 transition-all">
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-ast-light/15 border border-ast-light/30 flex items-center justify-center text-ast-light shrink-0 mt-0.5">
-                    <feat.icon size={16} />
-                  </div>
-                  <div>
-                    <p className="font-heading font-bold text-sm text-white">{feat.title}</p>
-                    <p className="text-white/60 text-xs mt-0.5 leading-relaxed font-body">{feat.desc}</p>
-                  </div>
+              <div key={i} className="flex items-start gap-3">
+                <feat.icon size={18} strokeWidth={1.5} className="text-ast-aqua shrink-0 mt-0.5" />
+                <div>
+                  <dt className="font-semibold text-sm text-ast-ivory">{feat.title}</dt>
+                  <dd className="text-ast-ivory/55 text-xs mt-0.5 leading-relaxed">{feat.desc}</dd>
                 </div>
-              </Tilt3DCard>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
 
-        {/* Right Column 3D Hologram Graphic */}
-        <div className="flex flex-1 w-full max-w-lg h-[360px] sm:h-[420px] lg:h-[480px] items-center justify-center relative">
-          <LogoModel />
+        {/* Right column: the star + a product moment */}
+        <div className="relative flex-1 w-full max-w-md lg:max-w-lg h-[420px] lg:h-[560px] flex items-center justify-center">
+          <svg className="absolute inset-0 w-full h-full text-ast-ivory/15" viewBox="0 0 400 560" fill="none" aria-hidden="true">
+            {/* construction: circle + 48.9° diagonals */}
+            <circle cx="200" cy="250" r="170" stroke="currentColor" strokeDasharray="2 6" />
+            <circle cx="200" cy="250" r="96" stroke="currentColor" />
+            <line x1="200" y1="0" x2="200" y2="560" stroke="currentColor" />
+            <line x1="-40" y1="460" x2="440" y2="40" stroke="currentColor" />
+            <line x1="440" y1="460" x2="-40" y2="40" stroke="currentColor" />
+          </svg>
+          <Image
+            src="/brand/asteria-mark_white.svg"
+            alt=""
+            width={877}
+            height={1134}
+            priority
+            className="relative w-[40%] h-auto -mt-44 drop-shadow-[0_0_60px_rgba(80,203,212,0.25)]"
+          />
+
+          {/* escrow card, straight from the product UI spec */}
+          <div className="absolute bottom-0 lg:bottom-4 right-0 w-[300px] sm:w-[320px] rounded-card bg-ast-dark p-5 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+            <p className="text-[11px] text-ast-light">Escrow · {statsData.successRate}% released on approval</p>
+            <p className="font-semibold text-white mt-1">Payment held safely</p>
+            <p className="text-white/70 text-xs mt-1 leading-relaxed">Released to the freelancer when you approve the delivery.</p>
+            <div className="mt-4 h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div className="h-full w-2/3 rounded-full bg-ast-light" />
+            </div>
+            <div className="mt-3 flex justify-between text-[11px] text-white/55 font-mono">
+              <span><span ref={el => { if (el) statRefs.current[0] = el }}>0</span>+ freelancers</span>
+              <span><span ref={el => { if (el) statRefs.current[2] = el }}>0</span>h avg. delivery</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Scroll Indicator (Naturally positioned inside hero section) */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 animate-bounce text-ast-light/60 flex flex-col items-center gap-1 pointer-events-none">
-        <span className="font-mono text-[10px] tracking-widest uppercase">Explore Platform</span>
-        <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+      {/* scroll cue */}
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 text-ast-ivory/40 flex flex-col items-center gap-1 pointer-events-none">
+        <span className="slate">Scroll</span>
+        <svg width="12" height="22" viewBox="0 0 16 24" fill="none" aria-hidden="true">
           <path d="M8 4 L8 20 M2 14 L8 20 L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>

@@ -366,11 +366,11 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
     navPostJob: 'Post a Job',
 
     // Hero Section
-    heroBadge: '✨ Asteria — Escrow-Protected Freelance Marketplace, Made in Tunisia',
-    heroHeading1: 'TALENT',
-    heroHeading2: 'ESCROW',
-    heroHeading3: 'DELIVERY',
-    heroSubtitle: 'Hire vetted Tunisian developers, designers, and specialists — with escrow-protected payments on every project.',
+    heroBadge: 'AF·01 / Freelance marketplace · Ariana, Tunisia',
+    heroHeading1: 'Hire the people',
+    heroHeading2: 'who build',
+    heroHeading3: 'what you imagine.',
+    heroSubtitle: 'Verified Tunisian developers, designers and specialists. Your payment waits in escrow until you approve the work.',
     heroSearchPlaceholder: "Search 'Next.js App', 'Figma Design', 'AI Bot'...",
     heroSearchBtn: 'Search',
     heroTrending: 'Trending:',
@@ -702,11 +702,11 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
     navPostJob: 'Publier une mission',
 
     // Hero Section
-    heroBadge: '✨ Asteria — Marketplace Freelance Sécurisée avec Escrow, Créée en Tunisie',
-    heroHeading1: 'TALENTS',
-    heroHeading2: 'ESCROW',
-    heroHeading3: 'LIVRAISON',
-    heroSubtitle: 'Recrutez les meilleurs développeurs, designers et experts tunisiens — avec paiements sous séquestre sécurisé sur chaque projet.',
+    heroBadge: 'AF·01 / Marketplace freelance · Ariana, Tunisie',
+    heroHeading1: 'Recrutez ceux',
+    heroHeading2: 'qui construisent',
+    heroHeading3: 'ce que vous imaginez.',
+    heroSubtitle: 'Développeurs, designers et experts tunisiens vérifiés. Votre paiement reste sous séquestre jusqu’à votre validation.',
     heroSearchPlaceholder: 'Rechercher Next.js, Design Figma, Bot IA...',
     heroSearchBtn: 'Rechercher',
     heroTrending: 'Tendances :',
@@ -1038,10 +1038,10 @@ export const TRANSLATIONS: Record<SupportedLanguage, TranslationDictionary> = {
     navPostJob: 'نشر مشروع',
 
     // Hero Section
-    heroBadge: '✨ أستيريا — أول منصة عمل حر تونسية محمية بالضمان المالي (Escrow)',
-    heroHeading1: 'كفاءات',
-    heroHeading2: 'ضمان مالي',
-    heroHeading3: 'إنجاز',
+    heroBadge: 'AF·01 / أستيريا فريلانس · أريانة، تونس',
+    heroHeading1: 'خدّم الناس',
+    heroHeading2: 'اللي يبنيو',
+    heroHeading3: 'اللي تتخيلو.',
     heroSubtitle: 'وظف أفضل المطورين والمصممين التونسيين مع حماية مالية 100% بالدينار التونسي عبر Flouci وD17 والبطاقات البنكية.',
     heroSearchPlaceholder: "ابحث عن 'تطبيق Next.js'، 'تصميم Figma'، 'ذكاء اصطناعي'...",
     heroSearchBtn: 'بحث',

@@ -48,7 +48,7 @@ export function FeaturedGigsSection() {
             <p className="font-mono text-ast-primary text-xs tracking-[0.3em] uppercase mb-2">
               {t('featuredServices')}
             </p>
-            <h2 className="font-heading font-bold text-4xl lg:text-5xl text-black">
+            <h2 className="font-display text-4xl lg:text-5xl text-black">
               {t('featuredTitle')}
             </h2>
           </div>
